@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[Cake name] | Luna Baking Academy</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF4EB;color:#3D0D11;font-family:'Figtree',system-ui,sans-serif}
+a{color:#7E0F0D}a:hover{color:#3D0D11}
+a:focus-visible,button:focus-visible{outline:2px solid #7E0F0D;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);box-sizing:border-box}
+.d{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.015em;margin:0;color:#7E0F0D}
+.s{font-family:'Pinyon Script',cursive;font-weight:400;color:#7E0F0D;line-height:1}
+.eb{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#7E0F0D;margin:0}
+.p{font-size:17px;line-height:1.5;margin:0;color:#4A2328;letter-spacing:.005em;max-width:64ch;text-wrap:pretty}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:#7E0F0D;color:#FFF4EB;text-decoration:none;font-weight:500;font-size:15px;border:1.5px solid #7E0F0D;box-sizing:border-box}
+.b:hover{background:#3D0D11;border-color:#3D0D11;color:#FFF4EB}
+.o{background:transparent;color:#7E0F0D}.o:hover{background:#7E0F0D;color:#FFF4EB}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;box-sizing:border-box;background:#FFD9DD;outline:1.5px dashed rgba(126,15,13,.4);outline-offset:-10px;color:#7E0F0D;font-size:12px;font-weight:500;letter-spacing:.06em;line-height:1.45;text-transform:uppercase}
+.ph2{background:#F6E2D3}
+.crumb{font-size:13px;color:#5E3237;margin:0}.crumb a{color:#5E3237}
+.ph-img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+</helmet>
+<div style="background: #FFF4EB">
+<dc-import name="Header" active="shop" hint-size="100%,124px"></dc-import>
+
+<section class="w" style="padding-top: 40px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1.2 1 480px; display: flex; flex-direction: column; gap: 18px">
+<nav aria-label="Breadcrumb" class="crumb"><a href="Main.dc.html">Home</a> / <a href="Shop.dc.html">Cake Shop</a> / [Cake name]</nav>
+<div style="position: relative; padding: 48px 72px 24px">
+<div style="aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; border: 12px solid #FFBEC5"><img src="{{shotSrc}}" alt="{{shot}}" class="ph-img"></div>
+<div style="position: absolute; left: 0; top: 12%; display: flex; flex-direction: column; align-items: flex-start"><span class="s" style="font-size: 26px">[flavour note]</span><svg aria-hidden="true" width="56" height="40" viewBox="0 0 56 40" fill="none" stroke="#7E0F0D" stroke-width="1.6" stroke-linecap="round" style="margin-left: 24px"><path d="M4 4c2 14 12 22 22 18 7-3 2-10-3-5s2 16 26 17"></path><path d="M44 30l6 4-7 3"></path></svg></div>
+<div style="position: absolute; right: 0; bottom: 18%; display: flex; flex-direction: column; align-items: flex-end"><svg aria-hidden="true" width="56" height="40" viewBox="0 0 56 40" fill="none" stroke="#7E0F0D" stroke-width="1.6" stroke-linecap="round" style="margin-right: 24px; transform: scaleX(-1) rotate(180deg)"><path d="M4 4c2 14 12 22 22 18 7-3 2-10-3-5s2 16 26 17"></path><path d="M44 30l6 4-7 3"></path></svg><span class="s" style="font-size: 26px">[finish detail]</span></div>
+</div>
+<div role="group" aria-label="Product images" style="display: flex; gap: 12px; justify-content: center">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-label="Show {{t.label}}" style="width: 84px; height: 84px; border-radius: 18px; border: 3px solid {{t.ring}}; background: #F6E2D3; cursor: pointer; padding: 0; overflow: hidden"><img src="{{t.src}}" alt="" class="ph-img"></button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 22px; padding-top: 36px">
+<span class="eb">[Product category]</span>
+<h1 class="d" style="font-size: clamp(56px, 7vw, 96px)">[Cake name]</h1>
+<p class="p" style="font-size: 19px">[Short description — from the admin panel.]</p>
+<p class="p" style="color: #5E3237">[Full description — added once the cake details are confirmed by the academy.]</p>
+<div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-top: 1.5px dashed rgba(126,15,13,0.4); border-bottom: 1.5px dashed rgba(126,15,13,0.4); align-self: stretch">
+<span style="font-family: 'Instrument Serif', serif; font-size: 44px; color: #7E0F0D; line-height: 1">Price</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #7E0F0D; line-height: 1.3">ON<br>ENQUIRY</span>
+</div>
+<dl style="margin: 0; border-top: 1.5px solid #7E0F0D">
+<sc-for list="{{info}}" as="i" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(126,15,13,0.18); font-size: 15px"><dt style="font-weight: 600">{{i.k}}</dt><dd style="margin: 0; text-align: right; color: {{i.c}}">{{i.v}}</dd></div>
+</sc-for>
+</dl>
+<a class="b" href="https://wa.me/919791384525?text=Hello%20Luna%20Baking%20Academy!%20I%20am%20interested%20in%20ordering%20%5BCake%20name%5D.%20Could%20you%20please%20share%20the%20availability%2C%20price%20and%20pickup%20details%3F" style="align-self: stretch">Order on WhatsApp</a>
+<p style="margin: 0; font-size: 14px; color: #5E3237; display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E0F0D" stroke-width="1.8" style="flex: none; margin-top: 2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Pickup from Luna Baking Academy, Market Road, Villukuri. Home delivery is not currently offered.</p>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid rgba(126,15,13,0.12); border-bottom: 1px solid rgba(126,15,13,0.12)">
+<div class="w" style="padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 class="d" style="font-size: clamp(40px, 5vw, 64px)">You may also <em>like</em></h2>
+<a class="b o" href="Shop.dc.html">Explore Our Cakes</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+<sc-for list="{{related}}" as="r" hint-placeholder-count="4">
+<a href="CakeDetail.dc.html" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #3D0D11">
+<div style="background: {{r.bg}}; border-radius: 28px; padding: 24px"><div style="aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden"><img src="{{r.src}}" alt="{{r.alt}}" class="ph-img"></div></div>
+<span class="d" style="font-size: 28px">{{r.n}}</span><span style="font-size: 14px; color: #5E3237">Price on enquiry</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { img: 0 }; }
+  renderVals() {
+    const labels = ['Front view','Slice','Top view','Detail'];
+    const shots = ['34169e5658196edde8f32402d33c1c20','af5e0a650e2de727a3a075affcbb644a','1f8226145319163b02ba8fef17831354','7822f73546002ae5a96261f8d50042f5'].map(x => '/_blob/' + x);
+    const muted = '#5E3237';
+    return {
+      shot: labels[this.state.img], shotSrc: shots[this.state.img],
+      thumbs: labels.map((label,i) => ({ label, src: shots[i], ring: i === this.state.img ? '#7E0F0D' : 'transparent', pick: () => this.setState({ img: i }) })),
+      info: [['Flavour / variant','[If confirmed]',muted],['Size / weight','[If confirmed]',muted],['Price','On enquiry','#3D0D11'],['Availability','Confirm on WhatsApp','#3D0D11'],['Collection','Pickup from the academy','#7E0F0D']].map(([k,v,c]) => ({ k, v, c })),
+      related: [['ebd6b7568c1128f89513435b9e86c0e4','Tulip cake'],['138cee596057112ca09bfdc083f562aa','Hearts cake'],['c57d31b43b60c11e20af609f20da3a96','Bento cake'],['17e0449d621cfafda5d4783a01160442','Piped flower cake']].map(([id,alt],i) => ({ n: '[Cake name]', alt, src: '/_blob/' + id, bg: i % 2 ? '#FFD9DD' : '#FFBEC5' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

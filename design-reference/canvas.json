@@ -1,0 +1,235 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 7600,
+      "title": "01 · Home",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "HomeMobile.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 8000,
+      "title": "01 · Home — mobile (390)"
+    },
+    {
+      "file": "DesignSystem.dc.html",
+      "x": 1990,
+      "y": 0,
+      "w": 1440,
+      "h": 2900,
+      "title": "00 · Design system",
+      "expand": "fill"
+    },
+    {
+      "file": "Header.dc.html",
+      "x": 1990,
+      "y": 3020,
+      "w": 1440,
+      "h": 130,
+      "title": "Component · Header"
+    },
+    {
+      "file": "Footer.dc.html",
+      "x": 1990,
+      "y": 3270,
+      "w": 1440,
+      "h": 560,
+      "title": "Component · Footer"
+    },
+    {
+      "file": "About.dc.html",
+      "x": 0,
+      "y": 13400,
+      "w": 1440,
+      "h": 5600,
+      "title": "02 · About Us",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Classes.dc.html",
+      "x": 1520,
+      "y": 13400,
+      "w": 1440,
+      "h": 5000,
+      "title": "03 · Baking Classes",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CourseDetail.dc.html",
+      "x": 3040,
+      "y": 13400,
+      "w": 1440,
+      "h": 4600,
+      "title": "04 · Course detail (template)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Shop.dc.html",
+      "x": 4560,
+      "y": 13400,
+      "w": 1440,
+      "h": 4200,
+      "title": "05 · Cake Shop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CakeDetail.dc.html",
+      "x": 0,
+      "y": 19400,
+      "w": 1440,
+      "h": 3200,
+      "title": "06 · Cake detail (template)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Gallery.dc.html",
+      "x": 1520,
+      "y": 19400,
+      "w": 1440,
+      "h": 3000,
+      "title": "07 · Gallery + lightbox",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Journal.dc.html",
+      "x": 3040,
+      "y": 19400,
+      "w": 1440,
+      "h": 3600,
+      "title": "08 · Baking Journal",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Article.dc.html",
+      "x": 4560,
+      "y": 19400,
+      "w": 1440,
+      "h": 4600,
+      "title": "09 · Journal article (template)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Testimonials.dc.html",
+      "x": 0,
+      "y": 24400,
+      "w": 1440,
+      "h": 2600,
+      "title": "10 · Testimonials",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Contact.dc.html",
+      "x": 1520,
+      "y": 24400,
+      "w": 1440,
+      "h": 3000,
+      "title": "11 · Contact Us",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Faq.dc.html",
+      "x": 3040,
+      "y": 24400,
+      "w": 1440,
+      "h": 3400,
+      "title": "12 · FAQ",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AdminLogin.dc.html",
+      "x": 0,
+      "y": 28200,
+      "w": 1440,
+      "h": 900,
+      "title": "Admin · Login",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Admin.dc.html",
+      "x": 1520,
+      "y": 28200,
+      "w": 1440,
+      "h": 1400,
+      "title": "Admin · Panel (click the sidebar)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Icon.dc.html",
+      "x": 3040,
+      "y": 28200,
+      "w": 40,
+      "h": 40,
+      "title": "Component · Admin icon"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -330,
+      "w": 240,
+      "maxW": 3430,
+      "text": "Luna Baking Academy — Home, system & components",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 13070,
+      "w": 240,
+      "maxW": 6000,
+      "text": "About, classes & cake shop",
+      "kind": "title1"
+    },
+    {
+      "id": "t3",
+      "x": 0,
+      "y": 19070,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Cake detail, gallery & journal",
+      "kind": "title1"
+    },
+    {
+      "id": "t4",
+      "x": 0,
+      "y": 24070,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Testimonials, contact & FAQ",
+      "kind": "title1"
+    },
+    {
+      "id": "t5",
+      "x": 0,
+      "y": 27900,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Admin panel",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

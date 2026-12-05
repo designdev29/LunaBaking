@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baking Gallery | Cakes &amp; Student Creations | Luna Baking Academy</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF4EB;color:#3D0D11;font-family:'Figtree',system-ui,sans-serif}
+a{color:#7E0F0D}a:hover{color:#3D0D11}
+a:focus-visible,button:focus-visible{outline:2px solid #7E0F0D;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);box-sizing:border-box}
+.d{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.015em;margin:0;color:#7E0F0D}
+.s{font-family:'Pinyon Script',cursive;font-weight:400;color:#7E0F0D;line-height:1}
+.p{font-size:17px;line-height:1.5;margin:0;color:#4A2328;letter-spacing:.005em;max-width:64ch;text-wrap:pretty}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;background:#7E0F0D;color:#FFF4EB;text-decoration:none;font-weight:500;font-size:15px;border:1.5px solid #7E0F0D;box-sizing:border-box}
+.b:hover{background:#3D0D11;border-color:#3D0D11;color:#FFF4EB}
+.crumb{font-size:13px;color:#5E3237;margin:0}.crumb a{color:#5E3237}
+.tile{border:0;padding:16px;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;font:inherit;box-sizing:border-box;outline:1.5px dashed rgba(126,15,13,.4);outline-offset:-10px;color:#7E0F0D;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.ph-img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+</helmet>
+<div style="background: #FFF4EB; position: relative">
+<dc-import name="Header" active="gallery" hint-size="100%,124px"></dc-import>
+
+<section class="w" style="padding-top: 48px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="flex: 1.3 1 520px; display: flex; flex-direction: column; gap: 18px">
+<nav aria-label="Breadcrumb" class="crumb"><a href="Main.dc.html">Home</a> / Gallery</nav>
+<h1 class="d" style="font-size: clamp(60px, 9vw, 128px)">Our Baking <em>Gallery</em></h1>
+<p class="s" style="font-size: clamp(26px, 3vw, 38px); margin: 0">A taste of what we learn, practise and create at Luna Baking Academy.</p>
+</div>
+<p class="p" style="flex: 1 1 340px">Every creation reflects patience, practice and creativity. Explore our gallery of cakes, baked treats, chocolate creations and student work.</p>
+</section>
+
+<section class="w" style="padding-bottom: 104px; display: flex; flex-direction: column; gap: 32px">
+<div role="group" aria-label="Filter gallery" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1.5px dashed rgba(126,15,13,0.35)">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="9">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #7E0F0D; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-rows: 220px; grid-auto-flow: dense; gap: 16px">
+<sc-for list="{{items}}" as="g" hint-placeholder-count="12">
+<button type="button" class="tile" onClick="{{g.open}}" aria-label="Open image: {{g.t}}" style="grid-row: span {{g.rows}}; border-radius: {{g.r}}; background: {{g.bg}}; padding: 0; outline: none; overflow: hidden; position: relative"><img src="{{g.src}}" alt="{{g.t}}" class="ph-img"><span style="position: absolute; left: 12px; bottom: 12px; background: #FFF4EB; color: #7E0F0D; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 4px; text-transform: none; letter-spacing: 0">{{g.cat}}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #7E0F0D; color: #FFF4EB">
+<div class="w" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 class="d" style="font-size: clamp(44px, 5.4vw, 72px); color: #FFF4EB">Inspired by what you <em>see?</em></h2>
+<p style="margin: 0; font-size: 17px; color: rgba(255,244,235,0.9)">Discover the classes where you can learn and create your own baking masterpieces.</p>
+</div>
+<a class="b" href="Classes.dc.html" style="background: #FFBEC5; border-color: #FFBEC5; color: #3D0D11">Explore Baking Classes</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Image viewer" style="position: fixed; inset: 0; background: rgba(61,13,17,0.92); display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box; z-index: 50">
+<div style="width: min(100%, 980px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; color: #FFF4EB">
+<span style="font-size: 13px; letter-spacing: 0.14em; font-weight: 600; color: #FFBEC5">{{cur.cat}}</span>
+<button type="button" onClick="{{close}}" aria-label="Close image viewer" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #FFF4EB; background: transparent; color: #FFF4EB; font-size: 22px; cursor: pointer">×</button>
+</div>
+<div style="height: min(70vh, 620px); border-radius: 20px; background: #F6E2D3; overflow: hidden"><img src="{{cur.src}}" alt="{{cur.t}}" class="ph-img" style="object-fit: contain; background: #2A1215"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #FFF4EB">
+<button type="button" onClick="{{prev}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #FFF4EB; background: transparent; color: #FFF4EB; font: inherit; cursor: pointer">← Previous</button>
+<span style="font-family: 'Instrument Serif', serif; font-size: 26px; text-align: center">{{cur.t}}</span>
+<button type="button" onClick="{{next}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #FFF4EB; background: transparent; color: #FFF4EB; font: inherit; cursor: pointer">Next →</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All', open: -1 }; }
+  renderVals() {
+    const IDS = {"raspberry": "8ffc8e9ee8c166423800269b966a2b47", "slice": "af5e0a650e2de727a3a075affcbb644a", "piping": "0e7dd219523f482f152cb1d84c05ffb5", "berry": "8d1300abb83ebc12f11e312ad4f41078", "cherry": "1f8226145319163b02ba8fef17831354", "fondant": "3d61b61ddc9d734c43d22c45a2022444", "bstack": "5d40b708daf623fdfa4acbead8de3e38", "brookies": "0a7b18dc9220f219561ef98bf1dbaac1", "chocbars": "0f4cebd337962ded3d2ae513b71a187d", "choccups": "7d984b8b9deff60ecd1d7449dd698918", "redvelvet": "34169e5658196edde8f32402d33c1c20", "hearts": "138cee596057112ca09bfdc083f562aa", "tulip": "ebd6b7568c1128f89513435b9e86c0e4", "piped": "17e0449d621cfafda5d4783a01160442", "green": "f420e57aac44d5a0858b3316a6f3eb07", "lilac": "c57d31b43b60c11e20af609f20da3a96", "wedding": "26196b953caf8dbdeefab0a6bc1e9c73", "bgrid": "c0ca75f2390bb3474981204d51d48947", "bbox": "188f25cad10d8754865912a118d8451a", "bow": "22f7cf0a263e5677b366fc7a40b0b1c6", "choccherry": "d36f905b79c11b609847b6e33acfe87b", "rose": "7822f73546002ae5a96261f8d50042f5"};
+    const CATS = ['Cake Creations','Cake Decorating','Fondant Designs','Brownies & Cookies','Bread & Pizza','Chocolate Creations','Student Creations','Festive Specials'];
+    const all = [
+      [0,'Three-tier wedding cake',2,'wedding'],[6,'Hearts birthday cake',1,'hearts'],[2,'Sugar flower cake',1,'fondant'],[1,'Piping sugar flowers',1,'piping'],[3,'Brownie gift box',2,'bbox'],
+      [5,'Chocolate bars',1,'chocbars'],[0,'Raspberry pearl cake',1,'raspberry'],[7,'Red bow cake',1,'bow'],[1,'Piped flower cake',1,'piped'],[6,'Tulip cake',2,'tulip'],
+      [0,'Chocolate cherry cake',1,'choccherry'],[3,'Brookies',1,'brookies'],[6,'Bento cake',1,'green'],[1,'Cream rosettes & cherries',1,'cherry'],[7,'Roses & gold candles',2,'rose'],[3,'Fudgy brownies',1,'bgrid']
+    ].map(([c,t,rows,k],i) => ({ cat: CATS[c], t, rows, i, src: '/_blob/' + IDS[k] }));
+    const shown = this.state.cat === 'All' ? all : all.filter(x => x.cat === this.state.cat);
+    const tones = ['#FFBEC5','#F6E2D3','#FFD9DD'];
+    const items = shown.map((x,k) => ({ ...x, bg: tones[k % 3], r: x.rows === 2 && k % 2 ? '999px 999px 20px 20px' : '20px', open: () => this.setState({ open: k }) }));
+    const n = items.length;
+    const o = this.state.open;
+    return {
+      cats: ['All', ...CATS].map(label => ({ label, on: label === this.state.cat ? 'true' : 'false',
+        bg: label === this.state.cat ? '#7E0F0D' : 'transparent', fg: label === this.state.cat ? '#FFF4EB' : '#7E0F0D',
+        pick: () => this.setState({ cat: label, open: -1 }) })),
+      items, isOpen: o >= 0 && o < n, cur: items[o] || { cat: '', t: '', src: '' },
+      close: () => this.setState({ open: -1 }),
+      prev: () => this.setState({ open: (o - 1 + n) % n }),
+      next: () => this.setState({ open: (o + 1) % n })
+    };
+  }
+}
+</script>
+</body>
+</html>

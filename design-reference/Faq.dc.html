@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baking Classes &amp; Cake Order FAQs | Luna Baking Academy</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF4EB;color:#3D0D11;font-family:'Figtree',system-ui,sans-serif}
+a{color:#7E0F0D}a:hover{color:#3D0D11}
+a:focus-visible,summary:focus-visible{outline:2px solid #7E0F0D;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);box-sizing:border-box}
+.d{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.015em;margin:0;color:#7E0F0D}
+.s{font-family:'Pinyon Script',cursive;font-weight:400;color:#7E0F0D;line-height:1}
+.p{font-size:17px;line-height:1.5;margin:0;color:#4A2328;letter-spacing:.005em;max-width:64ch;text-wrap:pretty}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:#7E0F0D;color:#FFF4EB;text-decoration:none;font-weight:500;font-size:15px;border:1.5px solid #7E0F0D;box-sizing:border-box}
+.b:hover{background:#3D0D11;border-color:#3D0D11;color:#FFF4EB}
+.o{background:transparent;color:#7E0F0D}.o:hover{background:#7E0F0D;color:#FFF4EB}
+.crumb{font-size:13px;color:#5E3237;margin:0}.crumb a{color:#5E3237}
+details{border-bottom:1.5px dashed rgba(126,15,13,.35);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-family:'Instrument Serif',serif;font-size:27px;line-height:1.15;color:#7E0F0D;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #7E0F0D;display:flex;align-items:center;justify-content:center;font-family:'Figtree',sans-serif;font-size:20px}
+details[open] summary::after{content:"–";background:#7E0F0D;color:#FFF4EB}
+</style>
+</helmet>
+<div style="background: #FFF4EB">
+<dc-import name="Header" active="none" hint-size="100%,124px"></dc-import>
+
+<section class="w" style="padding-top: 48px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 18px">
+<nav aria-label="Breadcrumb" class="crumb"><a href="Main.dc.html">Home</a> / FAQs</nav>
+<h1 class="d" style="font-size: clamp(60px, 9vw, 128px)">Questions, <em>answered</em></h1>
+<p class="p" style="max-width: 620px">Find answers to common questions about offline baking classes, enrolment, cake orders, pickup and contacting Luna Baking Academy in Kanyakumari.</p>
+</section>
+
+<section class="w" style="padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<nav aria-label="FAQ topics" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 24px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<a href="#{{g.id}}" style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #7E0F0D; text-decoration: none; font-size: 15px">{{g.t}}<span style="font-family: 'Instrument Serif', serif; font-size: 20px">{{g.count}}</span></a>
+</sc-for>
+<div style="margin-top: 24px; background: #FFBEC5; padding: 12px; border-radius: 6px"><div style="border: 1.5px dashed #7E0F0D; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span class="s" style="font-size: 30px">still curious?</span>
+<a class="b" href="https://wa.me/919791384525?text=Hello%20Luna%20Baking%20Academy!%20I%20would%20like%20to%20know%20more%20about%20your%20offline%20baking%20classes.%20Could%20you%20please%20share%20the%20available%20courses%2C%20fees%20and%20schedule%3F">WhatsApp Us</a>
+<a href="tel:+919791384525" style="font-size: 15px; font-weight: 600; text-align: center">Call 9791384525</a>
+</div></div>
+</nav>
+<div style="flex: 3 1 560px; display: flex; flex-direction: column; gap: 64px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div id="{{g.id}}" style="display: flex; flex-direction: column">
+<h2 class="d" style="font-size: 44px; padding-bottom: 18px; border-bottom: 1.5px solid #7E0F0D">{{g.t}}</h2>
+<sc-for list="{{g.qs}}" as="q" hint-placeholder-count="3">
+<details><summary>{{q.q}}</summary><p class="p" style="margin-top: 14px; max-width: 680px">{{q.a}}</p></details>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = [
+      ['classes','Baking Classes',[
+        ['Are the baking classes conducted online or offline?','All our current baking classes are conducted offline, in person at Luna Baking Academy.'],
+        ['Can beginners join the classes?','Yes. Our teaching approach is designed to help beginners understand the basics and develop their baking skills. Some specialised classes may have specific requirements, so please enquire before enrolling.'],
+        ['What types of baking classes are available?','We offer classes covering baking fundamentals, cakes, frosting, fondant, brownies, cookies, bread, pizza, chocolates, tea-time cakes and festive baking.'],
+        ['Will I receive a certificate?','Certificate availability and completion requirements depend on the course. Please confirm the details before enrolling.']]],
+      ['enrolment','Course Enrolment',[
+        ['How can I enrol in a baking class?','You can contact us by phone or WhatsApp to discuss the course, availability, fees and enrolment process.'],
+        ['How do I know which class is suitable for me?','Contact us and tell us what you would like to learn. We can help you explore the available classes.'],
+        ['Are course fees and schedules fixed?','Please contact the academy for the latest course fees, availability and schedule information.']]],
+      ['cakes','Cake Orders',[
+        ['Can I order cakes from Luna Baking Academy?','You can contact us through WhatsApp to enquire about available cakes and place an order.'],
+        ['Do you provide cake delivery?','We currently arrange customer pickup from the academy. Home delivery is not offered.'],
+        ['How do I place a cake order?','Browse our cake collection and send us a WhatsApp message with the cake you are interested in. We will discuss availability and order details with you.'],
+        ['How can I check cake prices and availability?','Contact us directly through WhatsApp to confirm the current prices and availability of a cake.']]],
+      ['visits','Contact and Visits',[
+        ['Where is Luna Baking Academy located?','Luna Baking Academy is located at Market Road, Villukuri, Kalkulam, Kanyakumari, Tamil Nadu – 629180.'],
+        ['How can I contact the academy?','Call or WhatsApp us at 9791384525.'],
+        ['Where can I find directions to the academy?','You can use the Google Maps link on our Contact page to locate Luna Baking Academy.']]]
+    ];
+    return { groups: G.map(([id,t,qs]) => ({ id, t, count: String(qs.length).padStart(2,'0'), qs: qs.map(([q,a]) => ({ q, a })) })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Header</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="font-family: 'Figtree', system-ui, sans-serif; color: #3D0D11; background: #FFF4EB; border-bottom: 1px solid rgba(126,15,13,0.18); position: {{pos}}; top: 0; left: 0; right: 0; height: {{hh}}; z-index: 100; display: flex; flex-direction: column; overflow: hidden">
+<div style="background: #7E0F0D; color: #FFF4EB; font-size: 13px">
+<div style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 8px clamp(20px,5vw,64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: center">
+<span>In-person baking classes · Villukuri, Kanyakumari</span>
+<span style="display: flex; gap: 20px; flex-wrap: wrap">
+<a href="tel:+919791384525" style="color: #FFF4EB; text-decoration: none; font-weight: 500">Call 9791384525</a>
+<a href="https://wa.me/919791384525?text=Hello%20Luna%20Baking%20Academy!%20I%20would%20like%20to%20know%20more%20about%20your%20offline%20baking%20classes.%20Could%20you%20please%20share%20the%20available%20courses%2C%20fees%20and%20schedule%3F" style="color: #FFBEC5; text-decoration: none; font-weight: 600">Enquire on WhatsApp →</a>
+</span>
+</div>
+</div>
+<div style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 14px clamp(20px,5vw,64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
+<a href="Main.dc.html" aria-label="Luna Baking Academy home" style="display: flex; flex-direction: column; text-decoration: none; color: #7E0F0D; line-height: 1">
+<span style="font-family: 'Pinyon Script', cursive; font-size: 44px">Luna</span>
+<span style="font-size: 9.5px; letter-spacing: 0.3em; font-weight: 600; margin-top: -2px">BAKING ACADEMY</span>
+</a>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="flex: 1 1 520px; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 14px 30px; overflow: visible; white-space: nowrap; font-size: 15px; padding: 10px 18px 10px 14px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="7">
+<a href="{{n.href}}" aria-current="{{n.cur}}" style="position: relative; display: inline-block; color: {{n.color}}; text-decoration: none; padding: 6px 2px; font-weight: {{n.weight}}">
+<sc-if value="{{n.on}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" viewBox="0 0 120 50" preserveAspectRatio="none" style="position: absolute; left: -14px; right: -14px; top: -8px; bottom: -8px; width: calc(100% + 28px); height: calc(100% + 16px); overflow: visible" fill="none" stroke="#7E0F0D" stroke-width="1.5" stroke-linecap="round"><path d="M70 5C40 1 9 8 5 23c-4 15 24 23 57 22 31-1 54-9 53-23C114 9 90 3 61 4 47 4 34 7 25 12" vector-effect="non-scaling-stroke"></path></svg>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="position: absolute; right: -20px; top: -12px" fill="#FFBEC5" stroke="#7E0F0D" stroke-width="1.2" stroke-linejoin="round"><path d="M12 2c.8 5 2.2 6.6 7 7.5-4.8.9-6.2 2.5-7 7.5-.8-5-2.2-6.6-7-7.5 4.8-.9 6.2-2.5 7-7.5z"></path></svg>
+</sc-if>
+<span style="position: relative">{{n.label}}</span>
+</a>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{mob}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggle}}" aria-expanded="{{expanded}}" aria-controls="mobile-menu" aria-label="{{menuLabel}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #7E0F0D; background: {{btnBg}}; color: {{btnFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if>
+<sc-if value="{{closed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"></path></svg></sc-if>
+</button>
+</sc-if>
+
+</div>
+<sc-if value="{{showPanel}}" hint-placeholder-val="{{ false }}">
+<nav id="mobile-menu" aria-label="Main" style="flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: #3D0D11; padding: 12px clamp(20px,5vw,64px) 28px">
+<ul style="list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="7">
+<li style="border-bottom: 1px dashed rgba(255,190,197,0.25)"><a href="{{n.href}}" aria-current="{{n.cur}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; text-decoration: none; color: {{n.mcolor}}; font-family: 'Instrument Serif', serif; font-size: 28px">{{n.label}}<sc-if value="{{n.on}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#FFBEC5" stroke="#FFBEC5" stroke-width="1.2" stroke-linejoin="round"><path d="M12 2c.8 5 2.2 6.6 7 7.5-4.8.9-6.2 2.5-7 7.5-.8-5-2.2-6.6-7-7.5 4.8-.9 6.2-2.5 7-7.5z"></path></svg></sc-if></a></li>
+</sc-for>
+</ul>
+<a href="https://wa.me/919791384525?text=Hello%20Luna%20Baking%20Academy!%20I%20would%20like%20to%20know%20more%20about%20your%20offline%20baking%20classes.%20Could%20you%20please%20share%20the%20available%20courses%2C%20fees%20and%20schedule%3F" style="margin-top: 0; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #FFBEC5; color: #3D0D11; text-decoration: none; font-weight: 600; font-size: 15px">Enquire on WhatsApp</a>
+</nav>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","classes","shop","gallery","journal","contact","none"],"default":"home"},"$preview":{"width":1440,"height":150}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, open: false }; this.onResize = () => this.setState({ w: window.innerWidth }); }
+  componentDidMount() { window.addEventListener('resize', this.onResize); this.onResize(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.body.style.overflow = ''; }
+  componentDidUpdate() { document.body.style.overflow = (this.state.open && this.state.w < 900) ? 'hidden' : ''; }
+  renderVals() {
+    const mob = this.state.w < 900, open = mob && this.state.open;
+    const a = this.props.active ?? 'home';
+    const items = [
+      ['home','Home','Main.dc.html'],['about','About Us','About.dc.html'],['classes','Baking Classes','Classes.dc.html'],
+      ['shop','Cake Shop','Shop.dc.html'],['gallery','Gallery','Gallery.dc.html'],['journal','Journal','Journal.dc.html'],['contact','Contact Us','Contact.dc.html']
+    ];
+    return { desk: !mob, mob, open, closed: !open, showPanel: open, expanded: open ? 'true' : 'false', menuLabel: open ? 'Close menu' : 'Open menu',
+      btnBg: '#FFF4EB', btnFg: '#7E0F0D', pos: open ? 'fixed' : 'relative', hh: open ? '100vh' : 'auto', toggle: () => this.setState({ open: !this.state.open }),
+      nav: items.map(([k,label,href]) => ({ label, href, on: k === a, cur: k === a ? 'page' : 'false',
+      color: k === a ? '#7E0F0D' : '#3D0D11', mcolor: k === a ? '#FFBEC5' : '#FFF4EB', weight: k === a ? 600 : 400 })) };
+  }
+}
+</script>
+</body>
+</html>

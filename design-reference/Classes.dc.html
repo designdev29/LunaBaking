@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline Baking Classes in Kanyakumari | Luna Baking Academy</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF4EB;color:#3D0D11;font-family:'Figtree',system-ui,sans-serif}
+a{color:#7E0F0D}a:hover{color:#3D0D11}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #7E0F0D;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px);box-sizing:border-box}
+.d{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.015em;margin:0;color:#7E0F0D}
+.s{font-family:'Pinyon Script',cursive;font-weight:400;color:#7E0F0D;line-height:1}
+.eb{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#7E0F0D;margin:0}
+.p{font-size:17px;line-height:1.5;margin:0;color:#4A2328;letter-spacing:.005em;max-width:64ch;text-wrap:pretty}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#7E0F0D;color:#FFF4EB;text-decoration:none;font-weight:500;font-size:15px;border:1.5px solid #7E0F0D;box-sizing:border-box}
+.b:hover{background:#3D0D11;border-color:#3D0D11;color:#FFF4EB}
+.o{background:transparent;color:#7E0F0D}.o:hover{background:#7E0F0D;color:#FFF4EB}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;box-sizing:border-box;background:#FFD9DD;outline:1.5px dashed rgba(126,15,13,.4);outline-offset:-10px;color:#7E0F0D;font-size:12px;font-weight:500;letter-spacing:.06em;line-height:1.45;text-transform:uppercase}
+.ph2{background:#F6E2D3}
+.crumb{font-size:13px;color:#5E3237;margin:0}.crumb a{color:#5E3237}
+.ph-img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+</helmet>
+<div style="background: #FFF4EB">
+<dc-import name="Header" active="classes" hint-size="100%,124px"></dc-import>
+
+<section class="w" style="padding-top: 56px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-end">
+<div style="flex: 1.3 1 520px; display: flex; flex-direction: column; gap: 22px">
+<nav aria-label="Breadcrumb" class="crumb"><a href="Main.dc.html">Home</a> / Baking Classes</nav>
+<h1 class="d" style="font-size: clamp(60px, 9vw, 128px)">Our Baking <em>Classes</em></h1>
+<p class="s" style="font-size: clamp(28px, 3vw, 40px); margin: 0">Discover your interest. Develop your skills. Create something wonderful.</p>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+<p class="p">Explore practical, in-person baking classes at Luna Baking Academy.</p>
+<p class="p">Whether you are beginning your baking journey or looking to learn a new speciality, our courses introduce you to different baking techniques through guided, practical learning.</p>
+<p class="p">Choose a class that interests you and contact us for details about availability and enrolment.</p>
+<ul style="margin: 4px 0 0; padding: 14px 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; border-top: 1.5px dashed rgba(126,15,13,0.35); border-bottom: 1.5px dashed rgba(126,15,13,0.35); font-size: 15px; font-weight: 500; color: #7E0F0D"><li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E0F0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 2.8 2.8L16 10"></path></svg>All classes are in person</li><li style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E0F0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Villukuri, Kanyakumari</li></ul>
+</div>
+</section>
+
+<section class="w" style="padding-bottom: 112px">
+<h2 class="d" style="font-size: 0; height: 0; overflow: hidden">Course catalogue</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 64px 28px">
+<sc-for list="{{courses}}" as="c" hint-placeholder-count="9">
+<article style="display: flex; flex-direction: column; padding-top: 44px">
+<div style="background: {{c.bg}}; border-radius: 28px; padding: 0 26px 26px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<sc-if value="{{c.src}}" hint-placeholder-val="{{ true }}"><div style="margin: -44px 10px 6px; aspect-ratio: 5 / 4; border-radius: 999px 999px 22px 22px; overflow: hidden; background: #F6E2D3"><img src="{{c.src}}" alt="{{c.img}}" class="ph-img"></div></sc-if><sc-if value="{{c.noSrc}}" hint-placeholder-val="{{ false }}"><div class="ph ph2" style="margin: -44px 10px 6px; aspect-ratio: 5 / 4; border-radius: 999px 999px 22px 22px">Photo · {{c.img}}</div></sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; padding: 6px 10px; border-radius: 4px; background: #7E0F0D; color: #FFF4EB">IN PERSON</span><sc-if value="{{c.hasLabel}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; padding: 6px 10px; border-radius: 4px; background: #FFF4EB; color: #7E0F0D">{{c.label}}</span></sc-if></div>
+<h3 class="d" style="font-size: 34px">{{c.t}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{c.d}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px">
+<a class="b" href="CourseDetail.dc.html">View Details</a>
+<a class="b o" href="{{c.wa}}" aria-label="WhatsApp enquiry: {{c.t}}">WhatsApp Enquiry</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section class="w" style="padding-bottom: 112px">
+<div style="background: #7E0F0D; color: #FFF4EB; border-radius: 32px; padding: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; position: relative; overflow: hidden">
+<div style="flex: 1.4 1 420px; display: flex; flex-direction: column; gap: 20px">
+<p class="eb" style="color: #FFBEC5">Special baking offers</p>
+<h2 class="d" style="font-size: clamp(42px, 5.4vw, 72px); color: #FFF4EB">Find a class combination that works for <em>you.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: rgba(255,244,235,0.9)">Explore seasonal offers and special combinations of selected baking classes.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: rgba(255,244,235,0.9)">Whether you are starting with one speciality or interested in learning multiple techniques, contact us to discover the current offers and available combinations.</p>
+<a class="b" href="https://wa.me/919791384525?text=Hello%20Luna%20Baking%20Academy!%20Could%20you%20please%20share%20your%20current%20baking%20class%20offers%20and%20combinations%3F" style="align-self: flex-start; background: #FFBEC5; border-color: #FFBEC5; color: #3D0D11">Ask About Current Offers</a>
+</div>
+<div style="flex: 1 1 280px; display: flex; justify-content: center">
+<div style="position: relative; width: 260px; height: 260px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 100%; height: 100%"><polygon fill="#FFBEC5" points="100.0,50.0 93.2,58.6 96.2,69.1 86.6,74.4 85.4,85.4 74.4,86.6 69.1,96.2 58.6,93.2 50.0,100.0 41.4,93.2 30.9,96.2 25.6,86.6 14.6,85.4 13.4,74.4 3.8,69.1 6.8,58.6 0.0,50.0 6.8,41.4 3.8,30.9 13.4,25.6 14.6,14.6 25.6,13.4 30.9,3.8 41.4,6.8 50.0,0.0 58.6,6.8 69.1,3.8 74.4,13.4 85.4,14.6 86.6,25.6 96.2,30.9 93.2,41.4"></polygon></svg>
+<div style="position: relative; text-align: center; color: #7E0F0D; display: flex; flex-direction: column; gap: 4px">
+<span class="s" style="font-size: 40px">Special</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 56px; line-height: 0.85; letter-spacing: 0.02em">OFFERS</span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin-top: 6px">DETAILS ON ENQUIRY</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="w" style="padding-bottom: 120px">
+<div style="border-top: 1.5px dashed #7E0F0D; border-bottom: 1.5px dashed #7E0F0D; padding: 64px 0; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<h2 class="d" style="font-size: clamp(40px, 5vw, 64px)">Not sure which class to <em>choose?</em></h2>
+<p class="p">Tell us what you would like to learn. We will help you explore the available classes and find a suitable starting point.</p>
+</div>
+<a class="b" href="https://wa.me/919791384525?text=Hello%20Luna%20Baking%20Academy!%20I%20would%20like%20to%20know%20more%20about%20your%20offline%20baking%20classes.%20Could%20you%20please%20share%20the%20available%20courses%2C%20fees%20and%20schedule%3F">Talk to Us on WhatsApp</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      ['Baking Master Class','Most comprehensive','variety of baked products','A comprehensive introduction to baking for those who want to explore multiple baking specialities. Learn essential techniques across cakes, brownies, cookies, breads, chocolates and festive bakes.'],
+      ['Baking & Frosting Class','','frosted celebration cake','Learn to prepare soft, moist cakes and finish them beautifully with buttercream, whipped cream and other frosting techniques.'],
+      ['Fondant Cake Making Class','','decorated fondant cake','Explore the creative world of fondant cake decoration. Learn how to cover cakes neatly and create decorative elements for birthdays, weddings and special occasions.'],
+      ['Brownie Making Class','','brownie pieces showing texture','Learn to prepare brownies with a beautiful shiny top and a rich, chewy centre. Explore classic and creative brownie variations suitable for personal enjoyment and customer orders.'],
+      ['Cookie Making Class','','assorted cookies','Discover how to prepare delicious cookies with the right texture, shape and freshness. Learn cookie-making techniques and explore varieties suitable for gifting and orders.'],
+      ['Bread & Pizza Making Class','','bread and pizza creations','Discover the fundamentals of bread and pizza preparation. Understand how dough, kneading, proofing and baking techniques come together to create delicious baked products.'],
+      ['Chocolate Making Class','','handmade chocolates','Explore the art of making chocolates for gifting, celebrations and special occasions. Learn chocolate preparation, finishing and presentation techniques.'],
+      ['Tea-Time Cakes Class','Beginner friendly','tea cakes and cupcakes','Learn to prepare simple, delicious cakes that pair perfectly with a cup of tea. Explore approachable recipes suitable for beginners, home bakers and those interested in preparing products for sale.'],
+      ['Christmas Plum Cake & Cookies','Seasonal','plum cake and festive cookies','Get ready for the festive season with traditional plum cake and Christmas cookie preparations. Explore festive baking techniques and learn to create treats suitable for celebrations and gifting.']
+    ];
+    const SRC = ['bd97af2207e771ee0199fd5906ab64ff','066c7527cd585a0dd30c13d0866d6a33','3d61b61ddc9d734c43d22c45a2022444','5d40b708daf623fdfa4acbead8de3e38','0a7b18dc9220f219561ef98bf1dbaac1','07e6233dc947229354a0e697be9349bc','d36f905b79c11b609847b6e33acfe87b','237e9127c8ce8fc82f38e1901f8dc1f3','3371e375f2766a817aa2a29449015238'];
+    const courses = list.map(([t,label,img,d],i) => ({ t, label, img, d, hasLabel: !!label, src: SRC[i] ? '/_blob/' + SRC[i] : '', noSrc: !SRC[i],
+      bg: i % 2 ? '#FFD9DD' : '#FFBEC5',
+      wa: 'https://wa.me/919791384525?text=' + encodeURIComponent('Hello! I am interested in the ' + t + ' at Luna Baking Academy. Could you please share the course details, fees and availability?') }));
+    return { courses };
+  }
+}
+</script>
+</body>
+</html>

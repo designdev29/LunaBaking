@@ -1,26 +1,483 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* Luna "Pâtisserie Stamp" design tokens (DesignSystem.dc.html)        */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-crudo: #fff4eb; /* page ground */
+  --color-rubi: #7e0f0d; /* the single ink */
+  --color-merlot: #3d0d11; /* body text / footer ground */
+  --color-ink: #4a2328; /* body copy */
+  --color-muted-ink: #5e3237; /* muted text */
+  --color-flamingo: #ffbec5; /* tiles, stamp frames, accents on dark */
+  --color-blush: #ffd9dd; /* alternating tiles */
+  --color-biscuit: #f6e2d3; /* image placeholders */
+  --color-petal: #ffe3e6; /* non-clickable tags */
+  --color-lightbox: #2a1215;
+
+  --breakpoint-nav: 900px; /* header switches to the mobile menu below this */
 }
 
 @theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-script: var(--font-pinyon-script), cursive;
+  --font-heading: var(--font-instrument-serif), serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* shadcn variables mapped onto the Luna palette */
+:root {
+  --background: #fff4eb;
+  --foreground: #3d0d11;
+  --card: #ffffff;
+  --card-foreground: #3d0d11;
+  --popover: #fff4eb;
+  --popover-foreground: #3d0d11;
+  --primary: #7e0f0d;
+  --primary-foreground: #fff4eb;
+  --secondary: #ffbec5;
+  --secondary-foreground: #3d0d11;
+  --muted: #f6e2d3;
+  --muted-foreground: #5e3237;
+  --accent: #ffd9dd;
+  --accent-foreground: #7e0f0d;
+  --destructive: #b3261e;
+  --border: rgb(126 15 13 / 0.18);
+  --input: rgb(126 15 13 / 0.35);
+  --ring: #7e0f0d;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    /* Anchor links land below the sticky public header (set by HeaderFrame). */
+    scroll-padding-top: var(--site-header-h, 0px);
+  }
+  body {
+    background: var(--color-crudo);
+    color: var(--color-merlot);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-rubi);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-flamingo);
+    color: var(--color-merlot);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Design-system primitives, named after the reference classes         */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* .w — 1240px container with fluid side padding */
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  /* .d — Instrument Serif display type */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--color-rubi);
+    text-wrap: balance;
+  }
+  .display em {
+    font-style: italic;
+  }
+
+  /* .s — Pinyon Script annotations */
+  .script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    color: var(--color-rubi);
+    line-height: 1;
+  }
+
+  /* .eb — eyebrow */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-rubi);
+    margin: 0;
+  }
+
+  /* .p — body large */
+  .lede {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--color-ink);
+    letter-spacing: 0.005em;
+    max-width: 64ch;
+    text-wrap: pretty;
+  }
+
+  /* .b / .o — pill buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--color-rubi);
+    color: var(--color-crudo);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    border: 1.5px solid var(--color-rubi);
+    cursor: pointer;
+    text-align: center;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .btn:hover {
+    background: var(--color-merlot);
+    border-color: var(--color-merlot);
+    color: var(--color-crudo);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--color-rubi);
+  }
+  .btn-outline:hover {
+    background: var(--color-rubi);
+    border-color: var(--color-rubi);
+    color: var(--color-crudo);
+  }
+  /* On dark grounds: flamingo */
+  .btn-flamingo {
+    background: var(--color-flamingo);
+    border-color: var(--color-flamingo);
+    color: var(--color-merlot);
+  }
+  .btn-flamingo:hover {
+    background: var(--color-crudo);
+    border-color: var(--color-crudo);
+    color: var(--color-merlot);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Breadcrumb */
+  .crumb {
+    font-size: 13px;
+    color: var(--color-muted-ink);
+    margin: 0;
+  }
+  .crumb a {
+    color: var(--color-muted-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .crumb a:hover {
+    color: var(--color-merlot);
+  }
+
+  /* .ph — photo placeholder (used only where no supplied photo exists) */
+  .ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    background: var(--color-blush);
+    outline: 1.5px dashed rgb(126 15 13 / 0.4);
+    outline-offset: -10px;
+    color: var(--color-rubi);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+  .ph-biscuit {
+    background: var(--color-biscuit);
+  }
+
+  /* Dashed hairline rules */
+  .rule-dashed {
+    border-color: rgb(126 15 13 / 0.35);
+    border-style: dashed;
+  }
+
+  /* Filter chips (gallery / journal) */
+  .chip {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-rubi);
+    background: transparent;
+    color: var(--color-rubi);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .chip:hover {
+    background: var(--color-blush);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-rubi);
+    color: var(--color-crudo);
+  }
+
+  /* Article prose (Article.dc.html) */
+  .prose-luna {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+  .prose-luna p,
+  .prose-luna ul,
+  .prose-luna ol {
+    margin: 0;
+  }
+  .prose-luna ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .prose-luna ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .prose-luna li {
+    margin: 6px 0;
+  }
+  .prose-luna li::marker {
+    color: var(--color-rubi);
+  }
+  .prose-luna h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4vw, 42px);
+    line-height: 1.05;
+    color: var(--color-rubi);
+    margin: 24px 0 0;
+  }
+  .prose-luna h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--color-rubi);
+    margin: 8px 0 0;
+  }
+  .prose-luna a {
+    color: var(--color-rubi);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-luna a:hover {
+    color: var(--color-merlot);
+  }
+  .prose-luna figcaption {
+    font-size: 14px;
+    color: var(--color-muted-ink);
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* FAQ accordion (native details/summary, Faq.dc.html) */
+  .faq-item {
+    border-bottom: 1.5px dashed rgb(126 15 13 / 0.35);
+    padding: 22px 0;
+  }
+  .faq-item > summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-serif);
+    font-size: clamp(23px, 2.4vw, 27px);
+    line-height: 1.15;
+    color: var(--color-rubi);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item > summary::after {
+    content: "+";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-rubi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .faq-item[open] > summary::after {
+    content: "–";
+    background: var(--color-rubi);
+    color: var(--color-crudo);
+  }
+
+  /* Form fields */
+  .field-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    border-radius: 24px;
+    border: 1.5px solid var(--color-rubi);
+    background: var(--color-crudo);
+    color: var(--color-merlot);
+    font: inherit;
+    font-size: 15px;
+  }
+  .field-input::placeholder {
+    color: rgb(94 50 55 / 0.7);
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: var(--destructive);
+    background: #fff;
+  }
+}
+
+/* Ribbon marquee (Main.dc.html) */
+@keyframes luna-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: luna-marquee 38s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
+/* Native <dialog> lightbox backdrop */
+dialog.lightbox::backdrop {
+  background: rgb(61 13 17 / 0.92);
+}
+
+/* ------------------------------------------------------------------ */
+/* Opening splash (components/site/splash-screen.tsx)                  */
+/* Hidden unless the inline script set <html data-splash="on">.        */
+/* ------------------------------------------------------------------ */
+.luna-splash {
+  /* Video width: covers the screen, but on tall (portrait) screens no more
+     than half of the 16:10 video is cropped, so the logo stays whole. */
+  --splash-w: max(100vw, min(160dvh, 200vw));
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  overflow: hidden;
+  /* Strips above/below the video on portrait screens continue the video:
+     pink shutter at the top, maroon grid (20 columns) at the bottom. The
+     colours are the video's as browsers display them (slightly different
+     from the theme's flamingo and rubi), so there is no visible seam. */
+  --splash-pink: rgb(255 197 199);
+  --splash-maroon: rgb(136 25 14);
+  --splash-line: rgb(152 41 30);
+  background:
+    linear-gradient(var(--splash-pink), var(--splash-pink)) top / 100% 50% no-repeat,
+    linear-gradient(to right, var(--splash-line) 1px, transparent 1px)
+      calc(50vw - var(--splash-w) / 2) calc(50dvh - var(--splash-w) / 3.2) / calc(var(--splash-w) / 20)
+      calc(var(--splash-w) / 20),
+    linear-gradient(to bottom, var(--splash-line) 1px, transparent 1px)
+      calc(50vw - var(--splash-w) / 2) calc(50dvh - var(--splash-w) / 3.2) / calc(var(--splash-w) / 20)
+      calc(var(--splash-w) / 20),
+    var(--splash-maroon);
+  transition: opacity 600ms ease;
+}
+.luna-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.luna-splash-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--splash-w);
+  max-width: none;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  translate: -50% -50%;
+  object-fit: cover;
+  background: var(--splash-pink);
+}
+html[data-splash="on"] .luna-splash {
+  display: block;
+}
+html[data-splash="on"],
+html[data-splash="on"] body {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .luna-splash {
+    transition: none;
+  }
 }
