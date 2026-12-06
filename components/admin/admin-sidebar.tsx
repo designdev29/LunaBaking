@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, use, useEffect, useRef, useState } from "react";
 
 import { logoutAction } from "@/app/admin/actions";
-import { adminNav, PUBLIC_SITE_HREF, type AdminNavCounts } from "@/lib/admin/navigation";
+import { adminNav, type AdminNavCounts } from "@/lib/admin/navigation";
 import { AdminIcon } from "./admin-icon";
 
 function isActive(pathname: string, href: string) {
@@ -102,7 +102,16 @@ function NavLinks({
   );
 }
 
-function SidebarContent({ counts, onNavigate }: { counts: CountsPromise; onNavigate?: () => void }) {
+function SidebarContent({
+  counts,
+  websiteHref,
+  onNavigate,
+}: {
+  counts: CountsPromise;
+  /** The public website (configured address), opened by "View website". */
+  websiteHref: string;
+  onNavigate?: () => void;
+}) {
   return (
     <>
       <SidebarBrand />
@@ -117,7 +126,7 @@ function SidebarContent({ counts, onNavigate }: { counts: CountsPromise; onNavig
 
       <div className="mt-auto flex flex-col gap-0.5 border-t border-[#ECE2D9] px-3 py-4">
         <a
-          href={PUBLIC_SITE_HREF}
+          href={websiteHref}
           target="_blank"
           rel="noopener noreferrer"
           className={footerItemClass}
@@ -138,16 +147,16 @@ function SidebarContent({ counts, onNavigate }: { counts: CountsPromise; onNavig
 }
 
 /** Fixed 232px sidebar shown from the lg breakpoint up. */
-export function AdminSidebar({ counts }: { counts: CountsPromise }) {
+export function AdminSidebar({ counts, websiteHref }: { counts: CountsPromise; websiteHref: string }) {
   return (
     <aside className="sticky top-0 hidden h-dvh w-[232px] flex-none flex-col overflow-y-auto border-r border-[#ECE2D9] bg-white lg:flex">
-      <SidebarContent counts={counts} />
+      <SidebarContent counts={counts} websiteHref={websiteHref} />
     </aside>
   );
 }
 
 /** Menu button + slide-in drawer for tablet and mobile (below lg). */
-export function AdminMobileNav({ counts }: { counts: CountsPromise }) {
+export function AdminMobileNav({ counts, websiteHref }: { counts: CountsPromise; websiteHref: string }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -209,7 +218,7 @@ export function AdminMobileNav({ counts }: { counts: CountsPromise }) {
             >
               <AdminIcon name="close" size={18} />
             </button>
-            <SidebarContent counts={counts} onNavigate={() => setOpen(false)} />
+            <SidebarContent counts={counts} websiteHref={websiteHref} onNavigate={() => setOpen(false)} />
           </div>
         </div>
       ) : null}

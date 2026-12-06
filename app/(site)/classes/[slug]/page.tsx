@@ -14,13 +14,32 @@ import {
   Tag,
 } from "@/components/site/primitives";
 import { SplitSkeleton } from "@/components/site/skeletons";
+import { getCoursePreview } from "@/lib/admin/content-data";
 import { siteConfig, whatsappMessages } from "@/lib/config";
 import { waLink } from "@/lib/public/contact";
 import { attempt, getPublishedCourse, getSiteContact } from "@/lib/public/content";
 import { formatFee, paragraphs, summary } from "@/lib/public/text";
 import type { PublicCourse, SiteContact } from "@/lib/public/types";
 
-export async function generateMetadata({ params }: PageProps<"/classes/[slug]">): Promise<Metadata> {
+type Props = PageProps<"/classes/[slug]">;
+
+/**
+ * `?preview=<course id>` shows the saved draft instead of the published
+ * version (the admin "Preview course" button). It only works for a
+ * signed-in admin; for anyone else the parameter is ignored.
+ */
+async function previewOf(searchParams: Props["searchParams"]): Promise<PublicCourse | null> {
+  const { preview } = await searchParams;
+  if (typeof preview !== "string" || !preview) return null;
+  const result = await attempt("course preview", () => getCoursePreview(preview));
+  return result.ok ? result.data : null;
+}
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const preview = await previewOf(searchParams);
+  if (preview) {
+    return { title: `Preview: ${preview.title}`, robots: { index: false, follow: false } };
+  }
   const { slug } = await params;
   const result = await attempt("course metadata", () => getPublishedCourse(slug));
   const course = result.ok ? result.data : null;
@@ -44,28 +63,38 @@ const HERO_THUMBS = 3;
  * never shown). Optional facts are left out when empty; the design's
  * "[To be confirmed]" rows have no course field and are not rendered.
  */
-export default function CoursePage({ params }: PageProps<"/classes/[slug]">) {
+export default function CoursePage({ params, searchParams }: Props) {
   return (
     <Suspense fallback={<SplitSkeleton />}>
-      <CourseContent params={params} />
+      <CourseContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function CourseContent({ params }: { params: PageProps<"/classes/[slug]">["params"] }) {
+async function CourseContent({ params, searchParams }: Pick<Props, "params" | "searchParams">) {
   const { slug } = await params;
-  const [result, contact] = await Promise.all([
-    attempt("course", () => getPublishedCourse(slug)),
-    getSiteContact(),
-  ]);
-  if (!result.ok) throw new Error("The class could not be loaded.");
-  const course = result.data;
+  const [preview, contact] = await Promise.all([previewOf(searchParams), getSiteContact()]);
+  let course = preview;
+  if (!course) {
+    const result = await attempt("course", () => getPublishedCourse(slug));
+    if (!result.ok) throw new Error("The class could not be loaded.");
+    course = result.data;
+  }
   if (!course) notFound();
 
   const enquiry = waLink(contact.whatsappNumber, whatsappMessages.course(course.title));
 
   return (
     <>
+      {preview ? (
+        <p
+          role="status"
+          className="sticky top-[var(--site-header-h,0px)] z-50 m-0 bg-merlot px-5 py-2.5 text-center text-[14px] text-crudo"
+        >
+          <strong className="font-semibold">Preview</strong> · the last saved version of this class. Visitors see it
+          after you publish.
+        </p>
+      ) : null}
       <CourseHero course={course} contact={contact} enquiry={enquiry} />
       <CourseLearning course={course} />
       <CourseModules course={course} />

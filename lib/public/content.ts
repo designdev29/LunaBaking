@@ -177,7 +177,8 @@ export const getSiteContact = cache(async (): Promise<SiteContact> => {
 /* Courses                                                             */
 /* ------------------------------------------------------------------ */
 
-function toCourse(content: Doc): PublicCourse {
+/** A course document (draft fields or a publishedContent snapshot) as the website shows it. */
+export function toCourse(content: Doc): PublicCourse {
   const fee = obj(content.fee);
   return {
     title: str(content.title),

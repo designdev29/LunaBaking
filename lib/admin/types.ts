@@ -36,7 +36,8 @@ export type SiteSettingsRecord = SiteSettingsContentInput &
   Publication & { prefilled: ("phone" | "whatsapp" | "academyName" | "address")[] };
 
 export type CourseContent = CourseContentInput;
-export type CourseRecord = CourseContent & Publication & { id: string };
+/** `createdAt`: when the course was added (ISO), shown in the editor. */
+export type CourseRecord = CourseContent & Publication & { id: string; createdAt: string | null };
 
 export type CakeContent = CakeContentInput;
 /** `displayOrder` is the list position, changed only by the order route. */

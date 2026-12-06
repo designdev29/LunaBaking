@@ -9,8 +9,8 @@ import { connectDB } from "@/lib/db";
 import type { AdminNavCounts } from "@/lib/admin/navigation";
 import { defaultFaqGroups, faqGroupsFrom } from "@/lib/faq";
 import { defaultSiteContact, toWhatsappNumber } from "@/lib/public/contact";
-import { getSiteContact } from "@/lib/public/content";
-import type { PublicArticle } from "@/lib/public/types";
+import { getSiteContact, toCourse as toPublicCourse } from "@/lib/public/content";
+import type { PublicArticle, PublicCourse } from "@/lib/public/types";
 import Article from "@/models/article";
 import Cake from "@/models/cake";
 import CakeCategoryList from "@/models/cake-category-list";
@@ -233,6 +233,7 @@ function toCourse(doc: Doc): CourseRecord {
     isFeatured: bool(doc.isFeatured),
     displayOrder: num(doc.displayOrder),
     seo: { title: str(seo.title), description: str(seo.description) },
+    createdAt: iso(doc.createdAt),
     ...publication(doc),
   };
 }
@@ -256,6 +257,19 @@ export const getCourseForEditor = cache(
     return doc ? toCourse(doc) : null;
   }
 );
+
+/**
+ * The saved draft of a course as the website would show it, for the admin
+ * "Preview course" button (/classes/[slug]?preview=<id>). Null unless a
+ * signed-in admin asks, so the preview parameter does nothing for visitors.
+ */
+export const getCoursePreview = cache(async (id: string): Promise<PublicCourse | null> => {
+  const authorization = await requireAdmin();
+  if (!authorization.authorized || !mongoose.isValidObjectId(id)) return null;
+  await connectDB();
+  const doc = (await Course.findById(id).lean()) as unknown as Doc | null;
+  return doc ? toPublicCourse(doc) : null;
+});
 
 /** Course titles for the testimonial "Course attended" select. */
 export async function getCourseTitles(): Promise<string[]> {

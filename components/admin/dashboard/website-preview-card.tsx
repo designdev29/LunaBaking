@@ -41,12 +41,12 @@ export function WebsitePreviewCard({ site }: { site: SiteStatus }) {
         {site.domain ? (
           <span className="inline-flex h-[22px] items-center gap-1.5 self-start rounded-md bg-[#E7F4EC] px-[9px] text-[12px] font-medium whitespace-nowrap text-[#1F6B3A]">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#1F9D55]" />
-            Live
+            {site.label}
           </span>
         ) : (
           <span className="inline-flex h-[22px] items-center gap-1.5 self-start rounded-md bg-[#F7EEE6] px-[9px] text-[12px] font-medium whitespace-nowrap text-[#7A5A5E]">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#B9A29A]" />
-            Website address not set
+            {site.label}
           </span>
         )}
 

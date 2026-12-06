@@ -13,7 +13,7 @@ import Testimonial from "@/models/testimonial";
 
 import { ensureAdmin } from "./content-data";
 import { adminSections, type AdminSectionKey } from "./navigation";
-import { getWebsiteUrl } from "./site-url";
+import { getWebsiteStatus, type WebsiteStatus } from "./site-url";
 
 /*
  * Data for the admin Dashboard. Every number comes from the database: the
@@ -24,9 +24,12 @@ import { getWebsiteUrl } from "./site-url";
  */
 
 export type SiteStatus = {
-  /** Host from NEXT_PUBLIC_SITE_URL, or null when it is not configured. */
+  /** Host of the configured website address (lib/site-url.ts), or null. */
   domain: string | null;
+  /** "View website" link: the configured address, else this site's homepage. */
   url: string;
+  label: WebsiteStatus["label"];
+  isLive: boolean;
 };
 
 export type TodoItem = {
@@ -253,9 +256,9 @@ export async function getDashboardData(): Promise<DashboardData> {
     },
   ];
 
-  const websiteUrl = getWebsiteUrl();
+  const website = getWebsiteStatus();
   return {
-    site: { domain: websiteUrl?.host ?? null, url: websiteUrl?.toString() ?? "/" },
+    site: { domain: website.url?.host ?? null, url: website.href, label: website.label, isLive: website.isLive },
     todo,
     content,
   };

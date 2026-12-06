@@ -22,6 +22,8 @@ type Options<T> = {
   toPayload: (values: T) => unknown;
   /** Client-side checks; return field → message for anything missing. */
   validate?: (values: T) => Record<string, string>;
+  /** Extra checks for publishing only (a draft can be saved without them). */
+  validatePublish?: (values: T) => Record<string, string>;
   /** Cloudinary public IDs to clean up after the document is deleted. */
   imagesOf?: (values: T) => string[];
 };
@@ -40,6 +42,7 @@ export function useDocumentEditor<T>({
   noun,
   toPayload,
   validate,
+  validatePublish,
   imagesOf,
 }: Options<T>) {
   const router = useRouter();
@@ -51,11 +54,16 @@ export function useDocumentEditor<T>({
     hasDraftChanges: publication?.hasDraftChanges ?? true,
   });
 
-  function checkValues(): boolean {
-    const problems = validate?.(editor.values) ?? {};
+  function checkValues(forPublish = false): boolean {
+    const problems = {
+      ...(validate?.(editor.values) ?? {}),
+      ...(forPublish ? validatePublish?.(editor.values) : {}),
+    };
     if (Object.keys(problems).length === 0) return true;
     action.setError({
-      message: "Some fields need attention before this can be saved.",
+      message: forPublish
+        ? "Some fields need attention before this can be published."
+        : "Some fields need attention before this can be saved.",
       details: Object.values(problems),
       fields: problems,
     });
@@ -92,7 +100,7 @@ export function useDocumentEditor<T>({
   };
 
   const onPublish = () => {
-    if (!checkValues()) return;
+    if (!checkValues(true)) return;
     void action.run("publish", async () => {
       const savedId = editor.dirty || !id ? await saveDraft() : id;
       await adminApi.post(`${endpoint}/${savedId}/publish`);

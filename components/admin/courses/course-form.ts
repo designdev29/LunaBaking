@@ -108,10 +108,20 @@ export function validateCourseForm(form: CourseForm): Record<string, string> {
   return problems;
 }
 
+/**
+ * Publishing also needs a main photo: the course document asks for a genuine
+ * photo of the class before a course goes live. Drafts can be saved without one.
+ */
+export function validateCoursePublish(form: CourseForm): Record<string, string> {
+  return form.photos.length === 0
+    ? { photos: "Add a main photo (a real photo from this class) before publishing." }
+    : {};
+}
+
 /** Plain course content (no id / publication flags) for a PUT. */
 export function courseRecordToPayload(course: CourseRecord): CourseContent {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { id, isLive, hasDraftChanges, publishedAt, updatedAt, ...content } = course;
+  const { id, isLive, hasDraftChanges, publishedAt, updatedAt, createdAt, ...content } = course;
   return content;
 }
 

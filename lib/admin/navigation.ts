@@ -66,5 +66,3 @@ export const adminNav: AdminNavGroup[] = [
   { label: "SETTINGS", items: [{ ...adminSections.contact, label: "Contact details" }] },
 ];
 
-/** Public site homepage, opened by "View website". */
-export const PUBLIC_SITE_HREF = "/";

@@ -1,9 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useId, useState } from "react";
 
+import { adminApi, errorMessage } from "@/lib/admin/api-client";
 import { slugify } from "@/lib/admin/slug";
+import { formatDate } from "@/lib/public/text";
 import type { CourseRecord, ImageValue } from "@/lib/admin/types";
 import { AdminIcon } from "../admin-icon";
 import { ConfirmDialog } from "../ui/dialogs";
@@ -19,12 +21,14 @@ import {
   PublicationChip,
 } from "../ui/primitives";
 import { SaveBar } from "../ui/save-bar";
-import { btn, inputClass } from "../ui/styles";
+import { btn, helpClass, inputClass } from "../ui/styles";
+import { useAdminToast } from "../ui/toast";
 import { useDocumentEditor } from "../ui/use-document-editor";
 import {
   courseFormToPayload,
   toCourseForm,
   validateCourseForm,
+  validateCoursePublish,
   type CourseForm,
 } from "./course-form";
 
@@ -44,11 +48,41 @@ export function CourseEditor({
     noun: "Course",
     toPayload: courseFormToPayload,
     validate: validateCourseForm,
+    validatePublish: validateCoursePublish,
     imagesOf: (form) => form.photos.map((photo) => photo.publicId),
   });
   const { values, update, fieldErrors } = editor;
   // New courses keep the page address in step with the title until edited.
   const [slugFollowsTitle, setSlugFollowsTitle] = useState(course === null);
+  const toast = useAdminToast();
+  const [unpublishing, setUnpublishing] = useState(false);
+  const [unpublishError, setUnpublishError] = useState<string | null>(null);
+  const busy = editor.pending !== null || unpublishing;
+  const previewHintId = useId();
+
+  // The preview renders the saved draft, looked up by id; the slug only makes the address readable.
+  const previewHref = course
+    ? `/classes/${encodeURIComponent(course.slug || "course")}?preview=${course.id}`
+    : null;
+
+  const added = formatDate(course?.createdAt ?? null);
+  const saved = formatDate(course?.updatedAt ?? null);
+  const dates = [added && `Added ${added}`, saved && `Last saved ${saved}`].filter(Boolean).join(" · ");
+
+  async function unpublish() {
+    if (!course) return;
+    setUnpublishing(true);
+    setUnpublishError(null);
+    try {
+      await adminApi.delete(`/api/admin/courses/${course.id}/publish`);
+      editor.setStatus({ isLive: false, hasDraftChanges: true });
+      toast("Course unpublished. Its card and page are no longer on the website.");
+    } catch (error) {
+      setUnpublishError(errorMessage(error));
+    } finally {
+      setUnpublishing(false);
+    }
+  }
 
   function setTitle(title: string) {
     editor.setValues((current) => ({
@@ -70,8 +104,37 @@ export function CourseEditor({
       <PageHeader
         back={{ href: "/admin/courses", label: "Back to courses" }}
         title={course ? "Edit course" : "New course"}
+        description={dates || undefined}
         actions={
           <>
+            {editor.dirty && previewHref ? (
+              <span id={previewHintId} className={helpClass}>
+                Preview shows the last saved version.
+              </span>
+            ) : null}
+            {previewHref ? (
+              <a
+                href={previewHref}
+                target="_blank"
+                rel="noopener"
+                className={btn.secondary}
+                aria-describedby={editor.dirty ? previewHintId : undefined}
+              >
+                <AdminIcon name="eye" size={16} color="#2A1215" />
+                Preview course
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className={btn.secondary}
+                disabled
+                title="Save the course first to preview it"
+              >
+                <AdminIcon name="eye" size={16} color="#2A1215" />
+                Preview course
+              </button>
+            )}
             <Chip tone="rubi" className="h-[26px]">
               In-person class
             </Chip>
@@ -235,25 +298,57 @@ export function CourseEditor({
 
         <EditorSection
           title="Photos"
-          description="The first photo is the main course image. Show real cakes made in this class."
+          description="The first photo is the main course image. Show real cakes made in this class. A course needs a main photo before it can be published."
         >
           <CoursePhotos
             photos={values.photos}
             title={values.title}
             onChange={(photos) => update("photos", photos)}
           />
+          {fieldErrors.photos ? (
+            <p role="alert" className="m-0 text-[13px] text-[#B42318]">
+              {fieldErrors.photos}
+            </p>
+          ) : null}
         </EditorSection>
 
         {course ? (
-          <EditorSection
-            title="Remove course"
-            danger
-            description="Removes the course and its page from the website."
-          >
-            <button type="button" className={cn(btn.danger, "self-start")} onClick={editor.remove.ask}>
-              Remove this course
-            </button>
-          </EditorSection>
+          <>
+            {editor.status.isLive ? (
+              <EditorSection
+                title="Unpublish"
+                description="Takes the course card and the course page off the website. The course stays here as a draft."
+              >
+                <button
+                  type="button"
+                  className={cn(btn.secondary, "self-start")}
+                  onClick={() => void unpublish()}
+                  disabled={busy}
+                >
+                  {unpublishing ? "Unpublishing…" : "Unpublish course"}
+                </button>
+                {unpublishError ? (
+                  <p role="alert" className="m-0 text-[13px] text-[#B42318]">
+                    {unpublishError}
+                  </p>
+                ) : null}
+              </EditorSection>
+            ) : null}
+            <EditorSection
+              title="Remove course"
+              danger
+              description="Removes the course and its page from the website."
+            >
+              <button
+                type="button"
+                className={cn(btn.danger, "self-start")}
+                onClick={editor.remove.ask}
+                disabled={busy}
+              >
+                Remove this course
+              </button>
+            </EditorSection>
+          </>
         ) : null}
       </EditorCard>
 

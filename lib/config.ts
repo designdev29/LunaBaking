@@ -7,14 +7,16 @@
  * showing invented information.
  */
 
+import { resolveSiteUrl } from "./site-url";
+
 export const siteConfig = {
   name: "Luna Baking Academy",
   shortName: "Luna",
   tagline: "Learn. Bake. Create.",
   description:
     "Hands-on, in-person baking classes in Villukuri, Kanyakumari. Learn cakes, frosting, fondant, brownies, cookies, breads, pizzas, chocolates and festive bakes with step-by-step guidance.",
-  /** Public site URL used for canonical URLs, sitemap and Open Graph. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Public site URL used for canonical URLs, Open Graph and share links (lib/site-url.ts). */
+  url: resolveSiteUrl()?.origin ?? "http://localhost:3000",
   locationShort: "Villukuri, Kanyakumari",
   address: {
     lines: [

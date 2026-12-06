@@ -53,6 +53,14 @@ export async function POST(
       );
     }
 
+    // The course document asks for a genuine class photo before a course goes live.
+    if (!course.coverImage?.url) {
+      return errorResponse(
+        "Add a main photo before publishing this course",
+        422
+      );
+    }
+
     const publishedAt = new Date();
 
     course.publishedContent = {
@@ -111,6 +119,45 @@ export async function POST(
         publishedAt: course.publishedAt,
       },
       "Course published successfully"
+    );
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+/** Unpublishes: the course card and page leave the website; the draft is kept. */
+export async function DELETE(
+  _request: NextRequest,
+  { params }: RouteContext
+) {
+  try {
+    const auth = await requireAdmin();
+
+    if (!auth.authorized) {
+      return errorResponse(auth.message, auth.status);
+    }
+
+    const { id } = await params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return errorResponse("Invalid course ID", 400);
+    }
+
+    await connectDB();
+
+    const course = await Course.findByIdAndUpdate(
+      id,
+      { $set: { publishedContent: null, status: "draft", publishedAt: null } },
+      { new: true }
+    );
+
+    if (!course) {
+      return errorResponse("Course not found", 404);
+    }
+
+    return successResponse(
+      { id: course._id, status: course.status },
+      "Course unpublished successfully"
     );
   } catch (error) {
     return handleApiError(error);
