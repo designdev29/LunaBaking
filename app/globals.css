@@ -76,10 +76,43 @@
   --input: rgb(126 15 13 / 0.35);
   --ring: #7e0f0d;
   --radius: 0.625rem;
+
+  /* Large screens (QHD, 4K): the whole site is scaled up, so it keeps the
+     proportions of the 1600–1920px desktop layout instead of shrinking to a
+     narrow column. Same steps as lib/zoom.ts (used for image sizes). Inside
+     a zoomed page, vw/vh units are not scaled down, so full-height parts use
+     percentages or fixed positioning instead, and the splash undoes the zoom. */
+  --site-zoom: 1;
+}
+@media (min-width: 2048px) {
+  :root {
+    --site-zoom: 1.25;
+  }
+}
+@media (min-width: 2400px) {
+  :root {
+    --site-zoom: 1.5;
+  }
+}
+@media (min-width: 2800px) {
+  :root {
+    --site-zoom: 1.75;
+  }
+}
+@media (min-width: 3300px) {
+  :root {
+    --site-zoom: 2;
+  }
+}
+@media (min-width: 4400px) {
+  :root {
+    --site-zoom: 2.5;
+  }
 }
 
 @layer base {
   html {
+    zoom: var(--site-zoom);
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
     /* Anchor links land below the sticky public header (set by HeaderFrame). */
@@ -427,9 +460,16 @@ dialog.lightbox::backdrop {
 /* Hidden unless the inline script set <html data-splash="on">.        */
 /* ------------------------------------------------------------------ */
 .luna-splash {
-  /* Video width: covers the screen, but on tall (portrait) screens no more
-     than half of the 16:10 video is cropped, so the logo stays whole. */
-  --splash-w: max(100vw, min(160dvh, 200vw));
+  /* The splash is sized from the screen (vw/svh): undo the large-screen zoom. */
+  zoom: calc(1 / var(--site-zoom));
+  /* Video width: the whole 16:10 video fits the screen height (160 × the
+     small viewport height), so the logo, the "fresh from the oven" line and
+     the dots at the bottom are never cut off. On narrow (portrait) screens it
+     is at most twice the screen width: only the plain outer edges of the
+     video are cropped and the logo stays whole. Wider screens get side
+     strips that splash-player.tsx fills by repeating the video's own edge. */
+  --splash-w: min(160vh, 200vw);
+  --splash-w: min(160svh, 200vw);
   position: fixed;
   inset: 0;
   z-index: 300;
@@ -468,9 +508,28 @@ dialog.lightbox::backdrop {
   translate: -50% -50%;
   object-fit: cover;
   background: var(--splash-pink);
+  /* The video's outermost pixel columns are lighter than the rest; trim 4 of
+     its 1920 columns each side (the edge strips draw the pattern there). */
+  clip-path: inset(0 calc(var(--splash-w) / 480));
+}
+.luna-splash-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 html[data-splash="on"] .luna-splash {
   display: block;
+  /* Shown for exactly 3s, then a 600ms fade. A CSS animation runs off the
+     main thread, so a busy page (React loading) cannot delay it; the script
+     in splash-player.tsx then removes data-splash (same timings). */
+  animation: luna-splash-out 600ms ease 4000ms forwards;
+}
+@keyframes luna-splash-out {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 html[data-splash="on"],
 html[data-splash="on"] body {
@@ -479,5 +538,92 @@ html[data-splash="on"] body {
 @media (prefers-reduced-motion: reduce) {
   .luna-splash {
     transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Page transitions (components/site/motion.tsx, PageTransition)       */
+/* React gives the old page the view-transition class "luna-page-out"  */
+/* and the new page "luna-page-in". The old page fades out while the   */
+/* new one fades in and settles 12px upwards; they overlap, so there   */
+/* is never an empty frame.                                            */
+/* ------------------------------------------------------------------ */
+:root {
+  --luna-page-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --luna-page-out: 450ms;
+  --luna-page-in: 750ms;
+  --luna-page-in-delay: 80ms;
+}
+::view-transition-old(.luna-page-out) {
+  animation: luna-page-out var(--luna-page-out) var(--luna-page-ease) both;
+}
+::view-transition-new(.luna-page-in) {
+  animation: luna-page-in var(--luna-page-in) var(--luna-page-ease) var(--luna-page-in-delay) both;
+}
+/* Each page is its own group: no size/position morph between pages. */
+::view-transition-group(.luna-page-out),
+::view-transition-group(.luna-page-in) {
+  animation: none;
+}
+@keyframes luna-page-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes luna-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The rest of the screen (footer, background) crossfades in step. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--luna-page-out);
+  animation-timing-function: var(--luna-page-ease);
+}
+/* The sticky header stays still, above the fading pages. */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Clicks during a transition reach the new page. */
+::view-transition {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveals (components/site/motion.tsx, ScrollReveal)           */
+/* [data-reveal] content is hidden only once the reveal script is      */
+/* running: it sets <html data-reveals> as its last step, and never    */
+/* with reduced motion, without JavaScript or in old browsers, so the  */
+/* content is simply shown then. The script fades each element in as   */
+/* it scrolls into view. Printing always shows everything.             */
+/* ("not print" rather than "screen": the Next.js build drops this    */
+/* rule from an @media screen block.)                                  */
+/* ------------------------------------------------------------------ */
+@media not print {
+  html[data-reveals] [data-reveal] {
+    opacity: 0;
   }
 }

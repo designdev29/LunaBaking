@@ -73,7 +73,7 @@ function FaqSections({ contact, groups }: { contact: SiteContact; groups: FaqGro
 
       <div className="flex flex-[3_1_560px] flex-col gap-16">
         {shown.map((group) => (
-          <div key={group.key} id={group.key} className="flex scroll-mt-6 flex-col">
+          <div key={group.key} id={group.key} data-reveal className="flex scroll-mt-6 flex-col">
             <h2 className="display border-b-[1.5px] border-rubi pb-[18px] text-[44px]">{faqGroupTitle(group.key)}</h2>
             {group.questions.map((item, index) => (
               <details key={`${index}-${item.question}`} className="faq-item">

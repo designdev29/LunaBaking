@@ -52,7 +52,7 @@ export default function AdminLoginPage({
 }: PageProps<"/admin/login">) {
   return (
     <main
-      className={`${inter.className} flex min-h-dvh flex-1 items-center justify-center bg-[#EFE7DF] p-6 text-[#2A1215]`}
+      className={`${inter.className} flex flex-1 items-center justify-center bg-[#EFE7DF] p-6 text-[#2A1215]`}
     >
       <Suspense fallback={<LoginForm />}>
         <LoginFormWithParams searchParams={searchParams} />

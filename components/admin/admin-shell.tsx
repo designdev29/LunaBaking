@@ -25,7 +25,7 @@ export function AdminShell({
   const navCounts = getAdminNavCounts();
   return (
     <div
-      className={`${adminFont.className} flex min-h-dvh flex-1 bg-[#F7F2EC] text-[14px] text-[#2A1215] [&_:focus-visible]:outline-offset-2`}
+      className={`${adminFont.className} flex flex-1 bg-[#F7F2EC] text-[14px] text-[#2A1215] [&_:focus-visible]:outline-offset-2`}
     >
       <AdminSidebar counts={navCounts} websiteHref={website.href} />
 

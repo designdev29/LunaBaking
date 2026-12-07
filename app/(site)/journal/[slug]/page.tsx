@@ -153,7 +153,7 @@ async function ArticleContent({ params, searchParams }: Pick<Props, "params" | "
       </article>
 
       <section className="mx-auto max-w-[720px] px-5 pb-24">
-        <div className="flex flex-col gap-4 rounded-[28px] bg-rubi p-10 text-crudo">
+        <div data-reveal className="flex flex-col gap-4 rounded-[28px] bg-rubi p-10 text-crudo">
           <span className="script text-[34px] text-flamingo">learn it in person</span>
           <h2 className="display text-[44px] text-crudo">Practise it in one of our classes</h2>
           <p className="m-0 text-[16px] leading-normal text-crudo/90">
@@ -186,7 +186,7 @@ async function RelatedArticles({ article }: { article: PublicArticle }) {
   return (
     <section className="border-t border-rubi/12 bg-white">
       <div className="wrap flex flex-col gap-8 pt-20 pb-24">
-        <h2 className="display text-[clamp(40px,4.6vw,56px)]">
+        <h2 data-reveal className="display text-[clamp(40px,4.6vw,56px)]">
           Related <em>articles</em>
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-7">

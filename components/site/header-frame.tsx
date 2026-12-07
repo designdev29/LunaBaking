@@ -155,6 +155,8 @@ export function HeaderFrame({ contact }: { contact: HeaderContact }) {
   return (
     <header
       ref={headerRef}
+      // Stays put while pages fade (globals.css, "Page transitions").
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
         "z-[100] flex flex-col overflow-hidden border-b border-rubi/18 bg-crudo text-merlot",
         open ? "fixed inset-0 h-dvh" : "sticky top-0"

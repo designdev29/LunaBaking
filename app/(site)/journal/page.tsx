@@ -61,7 +61,7 @@ export default function JournalPage() {
       </Suspense>
 
       <section className="wrap flex flex-wrap gap-12 py-[104px]">
-        <div className="flex flex-[1_1_300px] flex-col gap-4">
+        <div data-reveal className="flex flex-[1_1_300px] flex-col gap-4">
           <p className="eyebrow">Browse by topic</p>
           <h2 className="display text-[clamp(40px,4.6vw,60px)]">
             Seven shelves of <em>baking knowledge</em>
@@ -69,7 +69,7 @@ export default function JournalPage() {
         </div>
         <ul className="m-0 grid flex-[2_1_560px] list-none grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-10 p-0">
           {BLOG_CATEGORIES.map((topic) => (
-            <li key={topic} className="flex flex-col gap-1.5 border-b-[1.5px] border-dashed border-rubi/35 py-5">
+            <li key={topic} data-reveal className="flex flex-col gap-1.5 border-b-[1.5px] border-dashed border-rubi/35 py-5">
               <strong className="font-serif text-[26px] font-normal text-rubi">{topic}</strong>
               <span className="text-[15px] leading-normal">{TOPICS[topic]}</span>
             </li>
@@ -77,7 +77,7 @@ export default function JournalPage() {
         </ul>
       </section>
 
-      <section className="wrap pb-[120px]">
+      <section data-reveal className="wrap pb-[120px]">
         <StampFrame innerClassName="flex flex-col items-center gap-[18px] px-6 py-[clamp(40px,6vw,72px)] text-center">
           <h2 className="display text-[clamp(44px,6vw,80px)]">
             Keep learning. Keep <em>creating.</em>

@@ -42,7 +42,7 @@ export default function GalleryPage({ searchParams }: PageProps<"/gallery">) {
       </section>
 
       <section className="bg-rubi text-crudo">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[88px]">
+        <div data-reveal className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[88px]">
           <div className="flex max-w-[640px] flex-col gap-3">
             <h2 className="display text-[clamp(44px,5.4vw,72px)] text-crudo">
               Inspired by what you <em>see?</em>

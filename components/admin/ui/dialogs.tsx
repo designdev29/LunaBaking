@@ -119,7 +119,7 @@ export function Drawer({ title, children, footer, onClose, busy }: DrawerProps) 
       onClick={(event) => {
         if (event.target === event.currentTarget && !busy) onClose();
       }}
-      className="mt-0 mr-0 mb-0 ml-auto box-border h-dvh max-h-none w-[min(100%,440px)] max-w-none border-0 bg-white p-0 text-[14px] text-[#2A1215] shadow-[-10px_0_40px_rgba(42,18,21,0.15)] backdrop:bg-[rgba(42,18,21,0.35)]"
+      className="mt-0 mr-0 mb-0 ml-auto box-border h-full max-h-none w-[min(100%,440px)] max-w-none border-0 bg-white p-0 text-[14px] text-[#2A1215] shadow-[-10px_0_40px_rgba(42,18,21,0.15)] backdrop:bg-[rgba(42,18,21,0.35)]"
     >
       <div className="flex h-full flex-col">
         <div className="box-border flex h-16 flex-none items-center justify-between gap-3 border-b border-[#ECE2D9] px-6">

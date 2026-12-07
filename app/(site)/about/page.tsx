@@ -73,7 +73,7 @@ function Story() {
   return (
     <section className="border-y border-rubi/12 bg-white">
       <div className="wrap flex flex-wrap gap-16 py-[104px]">
-        <div className="flex flex-[1_1_320px] flex-col gap-5">
+        <div data-reveal className="flex flex-[1_1_320px] flex-col gap-5">
           <p className="eyebrow">Our story</p>
           <h2 className="display text-[clamp(44px,5.4vw,76px)]">
             <Emph text={heading} />
@@ -83,7 +83,7 @@ function Story() {
             <span className="script text-[34px]">Luna — inspired by the moon</span>
           </div>
         </div>
-        <div className="flex flex-[1.4_1_480px] flex-col gap-5">
+        <div data-reveal className="flex flex-[1.4_1_480px] flex-col gap-5">
           {story.map((text, index) => (
             <p key={index} className="lede">
               {text}
@@ -105,7 +105,7 @@ const BELIEF_TONES = ["bg-flamingo", "bg-white", "bg-blush", "bg-white"];
 function Beliefs() {
   return (
     <section className="wrap flex flex-col gap-12 py-28">
-      <div className="flex max-w-[700px] flex-col gap-[18px]">
+      <div data-reveal className="flex max-w-[700px] flex-col gap-[18px]">
         <p className="eyebrow">What we believe in</p>
         <h2 className="display text-[clamp(44px,5.4vw,72px)]">
           Learning that goes beyond
@@ -117,6 +117,7 @@ function Beliefs() {
         {ABOUT_CONTENT.beliefs.map((belief, index) => (
           <article
             key={belief.title}
+            data-reveal
             className={cn(
               "flex min-h-[300px] flex-col gap-3.5 rounded-[28px] px-7 pt-8 pb-9 lg:min-h-[368px]",
               BELIEF_TONES[index % BELIEF_TONES.length]
@@ -147,7 +148,7 @@ function Instructor() {
 
   return (
     <section className="wrap flex flex-wrap items-center gap-16 pb-28">
-      <div className="relative flex-[1_1_360px]">
+      <div data-reveal className="relative flex-[1_1_360px]">
         <StampFrame innerClassName="p-3.5">
           <div className="relative aspect-[4/5] overflow-hidden">
             <FillImage
@@ -162,7 +163,7 @@ function Instructor() {
           </span>
         ) : null}
       </div>
-      <div className="flex flex-[1.2_1_460px] flex-col gap-5">
+      <div data-reveal className="flex flex-[1.2_1_460px] flex-col gap-5">
         <p className="eyebrow">Meet your instructor</p>
         <h2 className="display text-[clamp(40px,5vw,64px)]">
           Guidance shaped by professional baking <em>knowledge.</em>
@@ -195,7 +196,7 @@ function Instructor() {
 function Purpose() {
   return (
     <section className="bg-rubi text-crudo">
-      <div className="wrap flex flex-col items-center gap-6 py-[104px] text-center">
+      <div data-reveal className="wrap flex flex-col items-center gap-6 py-[104px] text-center">
         <p className="eyebrow text-flamingo">Our purpose</p>
         <h2 className="display max-w-[980px] text-[clamp(44px,6vw,84px)] text-crudo">
           Making baking knowledge accessible and <em>practical.</em>
@@ -216,7 +217,7 @@ function Purpose() {
 function Journey() {
   return (
     <section className="wrap flex flex-col gap-14 pt-28 pb-[104px]">
-      <div className="flex flex-col items-center gap-[18px] text-center">
+      <div data-reveal className="flex flex-col items-center gap-[18px] text-center">
         <p className="eyebrow">How it works</p>
         <h2 className="display text-[clamp(44px,5.4vw,72px)]">
           Your journey <em>with us.</em>
@@ -224,7 +225,7 @@ function Journey() {
       </div>
       <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-14 p-0">
         {ABOUT_CONTENT.steps.map((step, index) => (
-          <li key={step.title} className="flex flex-col gap-3.5 border-t-[1.5px] border-dashed border-rubi pt-6">
+          <li key={step.title} data-reveal className="flex flex-col gap-3.5 border-t-[1.5px] border-dashed border-rubi pt-6">
             <span className="-mt-[52px] flex size-14 items-center justify-center rounded-full bg-flamingo font-serif text-[26px] text-rubi">
               0{index + 1}
             </span>
@@ -239,7 +240,7 @@ function Journey() {
 
 function AboutCallToAction() {
   return (
-    <section className="wrap pb-[120px]">
+    <section data-reveal className="wrap pb-[120px]">
       <StampFrame innerClassName="flex flex-col items-center gap-5 px-6 py-[clamp(40px,6vw,72px)] text-center">
         <h2 className="display text-[clamp(44px,6vw,80px)]">
           Every great baker starts <em>somewhere.</em>

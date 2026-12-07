@@ -60,7 +60,7 @@ export default function ClassesPage() {
         {(contact) => (
           <>
             <section className="wrap pb-28">
-              <div className="relative flex flex-wrap items-center gap-10 overflow-hidden rounded-[32px] bg-rubi p-[clamp(28px,6vw,80px)] text-crudo">
+              <div data-reveal className="relative flex flex-wrap items-center gap-10 overflow-hidden rounded-[32px] bg-rubi p-[clamp(28px,6vw,80px)] text-crudo">
                 <div className="flex flex-[1.4_1_420px] flex-col gap-5">
                   <p className="eyebrow text-flamingo">Special baking offers</p>
                   <h2 className="display text-[clamp(42px,5.4vw,72px)] text-crudo">
@@ -94,7 +94,7 @@ export default function ClassesPage() {
             </section>
 
             <section className="wrap pb-[120px]">
-              <div className="flex flex-wrap items-center justify-between gap-8 border-y-[1.5px] border-dashed border-rubi py-16">
+              <div data-reveal className="flex flex-wrap items-center justify-between gap-8 border-y-[1.5px] border-dashed border-rubi py-16">
                 <div className="flex max-w-[640px] flex-col gap-3.5">
                   <h2 className="display text-[clamp(40px,5vw,64px)]">
                     Not sure which class to <em>choose?</em>

@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { PublicImage } from "@/lib/public/types";
 
 import { CurlyArrow } from "./icons";
+import { zoomSizes } from "@/lib/zoom";
 
 const optimisable = (url: string) => url.startsWith("/") || url.startsWith("https://res.cloudinary.com/");
 
@@ -37,7 +38,7 @@ export function CakePhotos({
             alt={current.alt || name}
             fill
             priority
-            sizes="(max-width: 900px) 85vw, 520px"
+            sizes={zoomSizes("(max-width: 900px) 85vw, 520px")}
             unoptimized={!optimisable(current.url)}
             className="object-cover"
           />
@@ -74,7 +75,7 @@ export function CakePhotos({
                 src={image.url}
                 alt=""
                 fill
-                sizes="84px"
+                sizes={zoomSizes("84px")}
                 unoptimized={!optimisable(image.url)}
                 className="object-cover"
               />

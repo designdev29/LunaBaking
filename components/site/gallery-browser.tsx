@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { zoomSizes } from "@/lib/zoom";
 
 export type GalleryPhoto = {
   id: string;
@@ -97,7 +98,7 @@ export function GalleryBrowser({
         {shown.map((photo, index) => {
           const rows = ROWS[index % ROWS.length];
           return (
-            <li key={photo.id} className={rows === 2 ? "row-span-2" : undefined}>
+            <li key={photo.id} data-reveal="fade" className={rows === 2 ? "row-span-2" : undefined}>
               <button
                 type="button"
                 onClick={() => setOpenIndex(index)}
@@ -112,7 +113,7 @@ export function GalleryBrowser({
                   src={photo.url}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 260px"
+                  sizes={zoomSizes("(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 260px")}
                   // The first rows (incl. the tall second-row tile on tablets) are above the fold.
                   loading={index < 6 ? "eager" : "lazy"}
                   unoptimized={!optimisable(photo.url)}
@@ -164,7 +165,7 @@ export function GalleryBrowser({
                 src={current.url}
                 alt={current.alt}
                 fill
-                sizes="(max-width: 1000px) 100vw, 980px"
+                sizes={zoomSizes("(max-width: 1000px) 100vw, 980px")}
                 loading="eager"
                 unoptimized={!optimisable(current.url)}
                 className="object-contain"

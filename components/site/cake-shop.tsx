@@ -16,7 +16,7 @@ const tileTone = (index: number) => (index % 2 ? "bg-blush" : "bg-flamingo");
 function CakeCard({ cake, index, whatsappNumber }: { cake: Cake; index: number; whatsappNumber: string }) {
   const href = `/cakes/${cake.slug}`;
   return (
-    <article className="flex min-w-0 flex-col gap-3">
+    <article data-reveal className="flex min-w-0 flex-col gap-3">
       <div className={cn("relative rounded-[28px] p-[clamp(16px,2vw,24px)]", tileTone(index))}>
         <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
           <div className="relative mx-auto aspect-square w-[88%] overflow-hidden rounded-full bg-biscuit">

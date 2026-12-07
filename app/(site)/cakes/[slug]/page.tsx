@@ -138,7 +138,7 @@ async function RelatedCakes({ current }: { current: Cake }) {
   return (
     <section className="border-y border-rubi/12 bg-white">
       <div className="wrap flex flex-col gap-9 pt-[88px] pb-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="display text-[clamp(40px,5vw,64px)]">
             You may also <em>like</em>
           </h2>

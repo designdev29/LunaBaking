@@ -101,7 +101,7 @@ async function CourseContent({ params, searchParams }: Pick<Props, "params" | "s
       <CourseFormat course={course} />
       <MorePhotos course={course} />
       <CourseFaq />
-      <section className="wrap pb-[120px]">
+      <section data-reveal className="wrap pb-[120px]">
         <StampFrame innerClassName="flex flex-col items-center gap-5 px-6 py-[clamp(40px,6vw,72px)] text-center">
           <h2 className="display text-[clamp(44px,6vw,80px)]">
             Ready to learn the <Emph text={`${course.title}?`} />
@@ -224,7 +224,7 @@ function CourseLearning({ course }: { course: PublicCourse }) {
   return (
     <section className="border-y border-rubi/12 bg-white">
       <div className="wrap flex flex-wrap gap-14 py-24">
-        <div className="flex flex-[1_1_300px] flex-col gap-4">
+        <div data-reveal className="flex flex-[1_1_300px] flex-col gap-4">
           <p className="eyebrow">The syllabus</p>
           <h2 className="display text-[clamp(44px,5vw,68px)]">
             What You Will <em>Learn</em>
@@ -234,6 +234,7 @@ function CourseLearning({ course }: { course: PublicCourse }) {
           {course.learningOutcomes.map((point, index) => (
             <li
               key={`${point}-${index}`}
+              data-reveal
               className="flex items-baseline gap-[18px] border-b-[1.5px] border-dashed border-rubi/35 py-[22px]"
             >
               <span aria-hidden="true" className="min-w-10 font-serif text-[34px] text-rubi italic">
@@ -256,7 +257,7 @@ function CourseModules({ course }: { course: PublicCourse }) {
   if (course.syllabus.length === 0) return null;
   return (
     <section className="wrap flex flex-wrap gap-14 pt-[104px]">
-      <div className="flex flex-[1_1_300px] flex-col gap-4">
+      <div data-reveal className="flex flex-[1_1_300px] flex-col gap-4">
         <p className="eyebrow">Class outline</p>
         <h2 className="display text-[clamp(40px,4.6vw,60px)]">
           Step by step, <em>bake by bake.</em>
@@ -264,7 +265,7 @@ function CourseModules({ course }: { course: PublicCourse }) {
       </div>
       <ol className="m-0 flex flex-[2_1_560px] list-none flex-col p-0">
         {course.syllabus.map((module, index) => (
-          <li key={`${module.title}-${index}`} className="flex gap-5 border-b-[1.5px] border-dashed border-rubi/35 py-[26px]">
+          <li key={`${module.title}-${index}`} data-reveal className="flex gap-5 border-b-[1.5px] border-dashed border-rubi/35 py-[26px]">
             <span className="min-w-12 font-serif text-[44px] leading-[0.9] text-rubi italic">
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -301,7 +302,7 @@ function CourseFormat({ course }: { course: PublicCourse }) {
   return (
     <section className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6 py-[104px]">
       {course.whoCanJoin.length > 0 ? (
-        <div className="flex flex-col gap-4 rounded-[28px] bg-flamingo p-[clamp(28px,4vw,40px)]">
+        <div data-reveal className="flex flex-col gap-4 rounded-[28px] bg-flamingo p-[clamp(28px,4vw,40px)]">
           <h2 className="display text-[44px]">
             Who Can <em>Join?</em>
           </h2>
@@ -316,7 +317,7 @@ function CourseFormat({ course }: { course: PublicCourse }) {
           ))}
         </div>
       ) : null}
-      <div className="flex flex-col gap-4 rounded-[28px] border-[1.5px] border-rubi p-[clamp(28px,4vw,40px)]">
+      <div data-reveal className="flex flex-col gap-4 rounded-[28px] border-[1.5px] border-rubi p-[clamp(28px,4vw,40px)]">
         <h2 className="display text-[44px]">
           How the Class <em>Works</em>
         </h2>
@@ -340,13 +341,14 @@ function MorePhotos({ course }: { course: PublicCourse }) {
   if (rest.length === 0) return null;
   return (
     <section className="wrap flex flex-col gap-10 pb-[104px]">
-      <h2 className="display text-[clamp(40px,4.6vw,60px)]">
+      <h2 data-reveal className="display text-[clamp(40px,4.6vw,60px)]">
         From the <em>class</em>
       </h2>
       <div className="grid auto-rows-[220px] grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-4 [grid-auto-flow:dense]">
         {rest.map((image, index) => (
           <div
             key={`${image.url}-${index}`}
+            data-reveal="fade"
             className={
               index % 3 === 0
                 ? "relative row-span-2 overflow-hidden rounded-[999px_999px_20px_20px] bg-biscuit"
@@ -386,7 +388,7 @@ const COURSE_FAQ = [
 function CourseFaq() {
   return (
     <section className="wrap flex flex-wrap gap-14 pb-[104px]">
-      <div className="flex flex-[1_1_300px] flex-col items-start gap-4">
+      <div data-reveal className="flex flex-[1_1_300px] flex-col items-start gap-4">
         <p className="eyebrow">Good to know</p>
         <h2 className="display text-[clamp(40px,4.6vw,60px)]">
           Frequently Asked <em>Questions</em>
@@ -398,7 +400,7 @@ function CourseFaq() {
   See all FAQs →
 </Link>
       </div>
-      <div className="flex-[2_1_560px] border-t-[1.5px] border-rubi">
+      <div data-reveal className="flex-[2_1_560px] border-t-[1.5px] border-rubi">
         {COURSE_FAQ.map((item, index) => (
           <details key={item.q} className="faq-item" open={index === 0}>
             <summary>{item.q}</summary>

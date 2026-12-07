@@ -36,6 +36,7 @@ export function CourseTeaser({ course, index }: { course: PublicCourse; index: n
   return (
     <Link
       href={`/classes/${course.slug}`}
+      data-reveal
       className="group flex flex-col pt-11 text-merlot no-underline"
     >
       <div className={cn("flex flex-1 flex-col gap-3 rounded-[28px] px-[26px] pb-[26px]", tileTone(index))}>
@@ -59,7 +60,7 @@ export function CourseCard({
   whatsappNumber: string;
 }) {
   return (
-    <article className="flex flex-col pt-11">
+    <article data-reveal className="flex flex-col pt-11">
       <div className={cn("flex flex-1 flex-col gap-3.5 rounded-[28px] px-[26px] pb-[26px]", tileTone(index))}>
         <CourseArch course={course} index={index} />
         <div className="flex flex-wrap gap-2">
@@ -92,7 +93,7 @@ export function CourseCard({
 /** Homepage cake: circular photo in a flamingo ring. */
 export function CakeCircle({ cake }: { cake: Cake }) {
   return (
-    <Link href={`/cakes/${cake.slug}`} className="group relative flex flex-col gap-3 text-merlot no-underline">
+    <Link href={`/cakes/${cake.slug}`} data-reveal className="group relative flex flex-col gap-3 text-merlot no-underline">
       <div className="relative aspect-square overflow-hidden rounded-full border-8 border-flamingo">
         <FillImage image={cake.images[0]} sizes="300px" />
       </div>
@@ -107,7 +108,7 @@ export function CakeCircle({ cake }: { cake: Cake }) {
 /** "You may also like" cake tile. */
 export function CakeTile({ cake, index }: { cake: Cake; index: number }) {
   return (
-    <Link href={`/cakes/${cake.slug}`} className="group flex flex-col gap-3 text-merlot no-underline">
+    <Link href={`/cakes/${cake.slug}`} data-reveal className="group flex flex-col gap-3 text-merlot no-underline">
       <div className={cn("rounded-[28px] p-6", tileTone(index))}>
         <div className="relative aspect-square overflow-hidden rounded-full">
           <FillImage image={cake.images[0]} sizes="(max-width: 720px) 80vw, 260px" />
@@ -168,6 +169,7 @@ export function JournalCard({
   return (
     <Link
       href={`/journal/${article.slug}`}
+      data-reveal
       className={cn("group flex flex-col text-merlot no-underline", compact ? "gap-3" : "gap-3.5")}
     >
       <div className={cn("relative aspect-[3/2] overflow-hidden rounded-[20px]", coverTones[index % 3])}>
@@ -232,29 +234,59 @@ export function Rating({ value, className = "" }: { value: number; className?: s
 }
 
 /** Homepage testimonial card on the rubí band. */
-export function TestimonialCard({ testimonial }: { testimonial: PublicTestimonial }) {
+
+/** Homepage testimonial card on the rubí band. */
+export function TestimonialCard({
+  testimonial,
+}: {
+  testimonial: PublicTestimonial;
+}) {
   return (
-    <figure className="m-0 flex flex-col gap-[18px] rounded-[24px] bg-crudo p-7 text-merlot">
-      <span aria-hidden="true" className="h-[30px] font-serif text-[72px] leading-[0.5] text-rubi">
+    <figure
+      data-reveal
+      className="m-0 flex h-[520px] w-full flex-col gap-[18px] overflow-hidden rounded-[24px] bg-crudo p-7 text-merlot"
+    >
+      <span
+        aria-hidden="true"
+        className="h-[30px] flex-none font-serif text-[72px] leading-[0.5] text-rubi"
+      >
         “
       </span>
-      <blockquote className="m-0 font-serif text-[23px] leading-[1.3] text-rubi">{testimonial.review}</blockquote>
+
+      <blockquote className="m-0 line-clamp-4 font-serif text-[23px] leading-[1.3] text-rubi">
+        {testimonial.review}
+      </blockquote>
+
       {testimonial.studentImage ? (
-        <div className="relative h-[180px] overflow-hidden rounded-2xl">
+        <div className="relative h-[180px] w-full flex-none overflow-hidden rounded-2xl">
           <FillImage
             image={{
               url: testimonial.studentImage.url,
-              alt: testimonial.studentImage.alt || `Photo shared by ${testimonial.studentName}`,
+              alt:
+                testimonial.studentImage.alt ||
+                `Photo shared by ${testimonial.studentName}`,
             }}
             sizes="(max-width: 720px) 90vw, 360px"
           />
         </div>
       ) : null}
-      <figcaption className="mt-auto flex items-center gap-3 border-t-[1.5px] border-dashed border-rubi/30 pt-4">
-        <Avatar name={testimonial.studentName} image={null} />
+
+      <figcaption className="mt-auto flex flex-none items-center gap-3 border-t-[1.5px] border-dashed border-rubi/30 pt-4">
+        <Avatar
+          name={testimonial.studentName}
+          image={null}
+        />
+
         <span className="flex flex-col text-[14px]">
-          <strong className="font-semibold">{testimonial.studentName}</strong>
-          {testimonial.courseName ? <span className="text-muted-ink">{testimonial.courseName}</span> : null}
+          <strong className="font-semibold">
+            {testimonial.studentName}
+          </strong>
+
+          {testimonial.courseName ? (
+            <span className="text-muted-ink">
+              {testimonial.courseName}
+            </span>
+          ) : null}
         </span>
       </figcaption>
     </figure>

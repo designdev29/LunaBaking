@@ -28,6 +28,7 @@ import {
   StampFrame,
   Starburst,
 } from "./primitives";
+import { zoomSizes } from "@/lib/zoom";
 
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
@@ -78,7 +79,7 @@ export function HomeHero({ section }: { section: ResolvedSection }) {
               src="/images/hero/piping-sugar-flowers.jpg"
               alt="Piping sugar flowers onto a cake"
               fill
-              sizes="150px"
+              sizes={zoomSizes("150px")}
               className="object-cover"
             />
           </div>
@@ -149,7 +150,7 @@ export function Ribbon() {
 export function HomeIntroduction({ section }: { section: ResolvedSection }) {
   return (
     <section className="wrap flex flex-wrap items-center gap-16 py-28">
-      <div className="relative flex-[1_1_380px]">
+      <div data-reveal className="relative flex-[1_1_380px]">
         <StampFrame innerClassName="p-3.5">
           <div className="relative aspect-[4/5] overflow-hidden">
             {section.image ? <FillImage image={section.image} sizes="(max-width: 900px) 90vw, 480px" /> : null}
@@ -159,7 +160,7 @@ export function HomeIntroduction({ section }: { section: ResolvedSection }) {
           Learn. Bake. Create.
         </span>
       </div>
-      <div className="flex flex-[1_1_480px] flex-col gap-[22px]">
+      <div data-reveal className="flex flex-[1_1_480px] flex-col gap-[22px]">
         {section.subheading ? <p className="eyebrow">{section.subheading}</p> : null}
         <h2 className="display text-[clamp(40px,5vw,64px)]">
           <Emph text={section.heading} />
@@ -183,7 +184,7 @@ export function HomeBenefits({ section }: { section: ResolvedSection }) {
   return (
     <section className="border-y border-rubi/12 bg-white">
       <div className="wrap flex flex-wrap gap-14 py-[104px]">
-        <div className="flex flex-[1_1_300px] flex-col gap-5">
+        <div data-reveal className="flex flex-[1_1_300px] flex-col gap-5">
           {section.subheading ? <p className="eyebrow">{section.subheading}</p> : null}
           <h2 className="display text-[clamp(40px,4.6vw,60px)]">
             <Emph text={section.heading} plain={!section.heading.includes("*")} />
@@ -200,7 +201,7 @@ export function HomeBenefits({ section }: { section: ResolvedSection }) {
         </div>
         <ol className="m-0 grid flex-[2_1_560px] list-none grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-12 p-0">
           {BENEFITS.map((item, index) => (
-            <li key={item.title} className="rule-dashed flex gap-5 border-b-[1.5px] py-[26px]">
+            <li key={item.title} data-reveal className="rule-dashed flex gap-5 border-b-[1.5px] py-[26px]">
               <span className="min-w-12 font-serif text-[44px] leading-[0.9] text-rubi italic">0{index + 1}</span>
               <span className="flex flex-col gap-1.5">
                 <strong className="font-serif text-[26px] font-normal text-rubi">{item.title}</strong>
@@ -221,7 +222,7 @@ export function HomeBenefits({ section }: { section: ResolvedSection }) {
 export function HomeCoursesHeader({ section }: { section: ResolvedSection }) {
   const [first] = section.buttons;
   return (
-    <div className="flex flex-wrap items-end justify-between gap-6">
+    <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
       <div className="flex max-w-[640px] flex-col gap-[18px]">
         {section.subheading ? <p className="eyebrow">{section.subheading}</p> : null}
         <h2 className="display text-[clamp(40px,5vw,64px)]">
@@ -293,7 +294,7 @@ export function HomeCakes({ contact }: { contact: SiteContact }) {
   return (
     <section className="border-y border-rubi/12 bg-white">
       <div className="wrap flex flex-wrap items-center gap-14 py-[104px]">
-        <div className="flex flex-[1_1_360px] flex-col gap-5">
+        <div data-reveal className="flex flex-[1_1_360px] flex-col gap-5">
           <p className="eyebrow">Made with care</p>
          <h2 className="display text-[clamp(36px,5vw,64px)]">
   <span className="whitespace-nowrap">Something special</span>
@@ -356,7 +357,7 @@ export async function HomeGallery({ section }: { section: ResolvedSection }) {
   const [button] = section.buttons;
   return (
     <section className="wrap flex flex-col gap-12 pt-28 pb-[120px]">
-      <div className="mx-auto flex max-w-[720px] flex-col items-center gap-[18px] text-center">
+      <div data-reveal className="mx-auto flex max-w-[720px] flex-col items-center gap-[18px] text-center">
         {section.subheading ? <p className="eyebrow">{section.subheading}</p> : null}
         <h2 className="display text-[clamp(44px,6vw,80px)]">
           <Emph text={section.heading} />
@@ -369,10 +370,10 @@ export async function HomeGallery({ section }: { section: ResolvedSection }) {
       </div>
       <div className="grid auto-rows-[220px] grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-4 [grid-auto-flow:dense]">
         {items.map((item, index) => (
-          <figure key={item.id} className={cn("relative m-0 overflow-hidden", spotClass[SPOT_SHAPES[index]])}>
+          <figure key={item.id} data-reveal="fade" className={cn("relative m-0 overflow-hidden", spotClass[SPOT_SHAPES[index]])}>
             <FillImage
               image={{ url: item.image.url, alt: item.image.alt || item.caption || item.title }}
-              sizes="(max-width: 600px) 100vw, 300px"
+              sizes={zoomSizes("(max-width: 600px) 100vw, 300px")}
             />
             <figcaption className="absolute bottom-3 left-3 rounded-[4px] bg-crudo px-3 py-1.5 text-[12px] font-semibold text-rubi">
               {galleryCategoryLabel(item.category)}
@@ -404,7 +405,7 @@ export async function HomeTestimonials({ section }: { section: ResolvedSection }
       <Scallop color="#7E0F0D" id="testimonials-scallop" />
       <div className="bg-rubi text-crudo">
         <div className="wrap flex flex-col gap-12 pt-[88px] pb-[104px]">
-          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
             <div className="flex max-w-[640px] flex-col gap-[18px]">
               {section.subheading ? <p className="eyebrow text-flamingo">{section.subheading}</p> : null}
               <h2 className="display text-[clamp(42px,5.4vw,72px)] text-crudo">
@@ -415,7 +416,7 @@ export async function HomeTestimonials({ section }: { section: ResolvedSection }
               <p className="m-0 max-w-[420px] text-[16px] leading-normal text-crudo/86">{section.description}</p>
             ) : null}
           </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
+         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),380px))] gap-6">
             {testimonials.map((testimonial) => (
               <TestimonialCard key={testimonial.id} testimonial={testimonial} />
             ))}
@@ -437,7 +438,7 @@ export async function HomeTestimonials({ section }: { section: ResolvedSection }
 
 export function HomeCallToAction({ section }: { section: ResolvedSection }) {
   return (
-    <section className="wrap pt-28 pb-[120px]">
+    <section data-reveal className="wrap pt-28 pb-[120px]">
       <StampFrame innerClassName="flex flex-col items-center gap-[22px] px-[clamp(24px,5vw,64px)] py-[clamp(40px,6vw,80px)] text-center">
         {section.subheading ? (
           <p className="script m-0 text-[44px]">{section.subheading}</p>

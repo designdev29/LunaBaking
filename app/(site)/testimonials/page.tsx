@@ -51,7 +51,7 @@ export default function TestimonialsPage() {
         <TestimonialsContent />
       </Suspense>
 
-      <section className="wrap pb-[120px]">
+      <section data-reveal className="wrap pb-[120px]">
         <StampFrame innerClassName="flex flex-col items-center gap-[18px] px-6 py-[clamp(40px,6vw,72px)] text-center">
           <h2 className="display text-[clamp(44px,6vw,80px)]">
             Learning is better when we grow <em>together.</em>
@@ -117,7 +117,7 @@ async function TestimonialsContent() {
 function FeaturedTestimonial({ testimonial }: { testimonial: PublicTestimonial }) {
   const date = formatDate(testimonial.publishedAt);
   return (
-    <figure className="m-0 flex flex-wrap items-center gap-12 rounded-[32px] bg-rubi p-[clamp(28px,5vw,64px)] text-crudo">
+    <figure data-reveal className="m-0 flex flex-wrap items-center gap-12 rounded-[32px] bg-rubi p-[clamp(28px,5vw,64px)] text-crudo">
       {testimonial.studentImage ? (
         <StampFrame pad="p-3.5" className="flex-[1_1_300px]" innerClassName="p-3">
           <div className="relative aspect-square overflow-hidden">
@@ -162,7 +162,7 @@ const tileStyle = [
 
 function TestimonialTile({ testimonial, index }: { testimonial: PublicTestimonial; index: number }) {
   return (
-    <figure className={cn("m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[24px] p-7", tileStyle[index % tileStyle.length])}>
+    <figure data-reveal className={cn("m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[24px] p-7", tileStyle[index % tileStyle.length])}>
       {testimonial.studentImage ? (
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
           <FillImage

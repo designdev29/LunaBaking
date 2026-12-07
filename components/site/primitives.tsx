@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { emphasisParts } from "@/lib/public/text";
 import type { LinkButton, PublicImage } from "@/lib/public/types";
 import { cn } from "@/lib/utils";
+import { zoomSizes } from "@/lib/zoom";
 
 /* ------------------------------------------------------------------ */
 /* Type                                                                */
@@ -167,7 +168,7 @@ export function FillImage({
       src={image.url}
       alt={image.alt}
       fill
-      sizes={sizes}
+      sizes={zoomSizes(sizes)}
       priority={priority}
       unoptimized={!optimisable(image.url)}
       className={cn("object-cover", className)}

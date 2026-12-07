@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { SiteStatus } from "@/lib/admin/dashboard-data";
 import { AdminIcon } from "../admin-icon";
 import websitePreview from "@/public/images/admin/website-preview.png";
+import { zoomSizes } from "@/lib/zoom";
 
 const btnBase =
   "inline-flex h-[38px] items-center justify-center gap-2 rounded-lg border px-4 text-[14px] font-medium whitespace-nowrap no-underline transition-colors";
@@ -29,7 +30,7 @@ export function WebsitePreviewCard({ site }: { site: SiteStatus }) {
               src={websitePreview}
               alt=""
               fill
-              sizes="260px"
+              sizes={zoomSizes("260px")}
               placeholder="blur"
               className="object-cover object-center"
             />

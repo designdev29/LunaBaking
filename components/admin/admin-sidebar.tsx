@@ -146,11 +146,17 @@ function SidebarContent({
   );
 }
 
-/** Fixed 232px sidebar shown from the lg breakpoint up. */
+/**
+ * Fixed 232px sidebar shown from the lg breakpoint up. The aside keeps its
+ * column; the panel is fixed to the screen's full height (fixed + top/bottom
+ * rather than 100dvh, which is too tall when large screens zoom the page).
+ */
 export function AdminSidebar({ counts, websiteHref }: { counts: CountsPromise; websiteHref: string }) {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[232px] flex-none flex-col overflow-y-auto border-r border-[#ECE2D9] bg-white lg:flex">
-      <SidebarContent counts={counts} websiteHref={websiteHref} />
+    <aside className="hidden w-[232px] flex-none lg:block">
+      <div className="fixed inset-y-0 left-0 flex w-[232px] flex-col overflow-y-auto border-r border-[#ECE2D9] bg-white">
+        <SidebarContent counts={counts} websiteHref={websiteHref} />
+      </div>
     </aside>
   );
 }

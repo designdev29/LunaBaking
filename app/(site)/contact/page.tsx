@@ -119,7 +119,7 @@ export default function ContactPage() {
 
             <section className="border-y border-rubi/12 bg-white">
               <div className="wrap flex flex-wrap items-center gap-12 py-24">
-                <div className="flex flex-[1_1_320px] flex-col gap-[18px]">
+                <div data-reveal className="flex flex-[1_1_320px] flex-col gap-[18px]">
                   <p className="eyebrow">Visit us</p>
                   <h2 className="display text-[clamp(44px,5.4vw,72px)]">
                     Find Us at <em>Villukuri</em>
@@ -134,7 +134,7 @@ export default function ContactPage() {
                 </div>
                 {/* The map appears once a Google Maps link is saved in admin › Contact details. */}
                 {contact.mapsEmbedUrl ? (
-                  <div className="relative aspect-[16/10] w-full flex-[1.6_1_480px] overflow-hidden rounded-[28px] bg-biscuit outline-[1.5px] -outline-offset-[12px] outline-rubi/40 outline-dashed">
+                  <div data-reveal="fade" className="relative aspect-[16/10] w-full flex-[1.6_1_480px] overflow-hidden rounded-[28px] bg-biscuit outline-[1.5px] -outline-offset-[12px] outline-rubi/40 outline-dashed">
                     <iframe
                       title={`Map showing ${contact.academyName}`}
                       src={contact.mapsEmbedUrl}
@@ -147,7 +147,7 @@ export default function ContactPage() {
               </div>
             </section>
 
-            <section className="wrap flex flex-col items-center gap-[18px] pt-[104px] pb-[120px] text-center">
+            <section data-reveal className="wrap flex flex-col items-center gap-[18px] pt-[104px] pb-[120px] text-center">
               <span className="script text-[44px]">let&apos;s talk</span>
               <h2 className="display max-w-[900px] text-[clamp(44px,6vw,84px)]">
                 Let&apos;s talk about what you would like to <em>create.</em>

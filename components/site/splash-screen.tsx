@@ -12,6 +12,8 @@ const splashInitScript = `
     if (!reducedMotion && !alreadyPlayed) {
       sessionStorage.setItem("luna-splash-played", "true");
       document.documentElement.setAttribute("data-splash", "on");
+      // The splash's hold time counts from here (see splash-player.tsx).
+      window.__lunaSplashStart = Date.now();
     }
   } catch (error) {
     // If browser storage is unavailable, show the website normally.

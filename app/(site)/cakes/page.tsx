@@ -34,10 +34,10 @@ export default function CakeShopPage() {
       <CakeHero />
       <section id="cakes" className="scroll-mt-6 border-y border-rubi/12 bg-white">
         <div className="wrap flex flex-col gap-5 pt-[96px] pb-[104px]">
-          <h2 className="display text-[clamp(44px,5.4vw,72px)]">
+          <h2 data-reveal className="display text-[clamp(44px,5.4vw,72px)]">
             Explore Our <em>Cakes</em>
           </h2>
-          <p className="lede max-w-[520px]">
+          <p data-reveal className="lede max-w-[520px]">
             Browse our available creations and select a cake that catches your eye. Contact us directly to check
             availability, pricing and order details.
           </p>
@@ -188,7 +188,7 @@ const ORDER_STEPS = [
 function HowToOrder() {
   return (
     <section className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 py-[104px]">
-      <div className="flex flex-[1_1_320px] flex-col gap-5">
+      <div data-reveal className="flex flex-[1_1_320px] flex-col gap-5">
         <p className="eyebrow">How to order</p>
         <h2 className="display border-b-[1.5px] border-rubi pb-6 text-[clamp(44px,5.4vw,72px)]">
           Ordering Made
@@ -213,6 +213,7 @@ function HowToOrder() {
           {ORDER_STEPS.map((step, index) => (
             <li
               key={step.title}
+              data-reveal
               className="flex gap-[clamp(16px,2.4vw,28px)] border-b-[1.5px] border-dashed border-rubi/45 py-6 last:border-b-0"
             >
               <span className="flex-none font-serif text-[34px] leading-none text-rubi italic">
@@ -233,7 +234,7 @@ function HowToOrder() {
 function CelebrationCallToAction() {
   return (
     <section className="bg-rubi text-crudo">
-      <div className="wrap flex flex-col items-center gap-5 py-[clamp(72px,9vw,104px)] text-center">
+      <div data-reveal className="wrap flex flex-col items-center gap-5 py-[clamp(72px,9vw,104px)] text-center">
         <p className="script m-0 text-[clamp(34px,3.6vw,44px)] text-flamingo">celebrations</p>
         <h2 className="display text-[clamp(40px,5.6vw,76px)] text-crudo">
           Have a celebration coming <em>up?</em>
